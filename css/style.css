@@ -27,7 +27,7 @@
 
   /* typography */
   --font-sans: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, "Noto Sans KR", monospace;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lg: 1.125rem;
@@ -698,6 +698,12 @@ textarea {
   gap: var(--space-1);
 }
 
+.meta-icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
 .project-card__badge {
   align-self: flex-start;
   padding: 0 var(--space-2);
@@ -737,7 +743,7 @@ textarea {
 .lang-dot[data-lang="TypeScript"] { --dot: #3178c6; }
 .lang-dot[data-lang="Ruby"] { --dot: #701516; }
 .lang-dot[data-lang="Astro"] { --dot: #ff5a03; }
-.lang-dot[data-lang="ShaderLab"] { --dot: #222c37; }
+.lang-dot[data-lang="ShaderLab"] { --dot: #7a8aa3; }
 .lang-dot[data-lang="Jupyter Notebook"] { --dot: #da5b0b; }
 
 /* 상태 메시지 (로딩/에러/빈 상태) */

@@ -35,7 +35,8 @@
     archived,
   }) => ({
     name,
-    description,
+    // 설명이 저장소 이름을 그대로 반복하는 경우는 "설명 없음"으로 취급
+    description: description && description.trim() !== name ? description.trim() : '',
     url,
     homepage,
     language: language ?? NO_LANGUAGE,
@@ -75,7 +76,7 @@
       <ul class="project-card__meta">
         <li><span class="lang-dot" data-lang="${escapeHTML(language)}" aria-hidden="true"></span>${escapeHTML(languageLabel(language))}</li>
         <li><span aria-hidden="true">★</span> ${stars}<span class="visually-hidden">개의 스타</span></li>
-        <li><span aria-hidden="true">⑂</span> ${forks}<span class="visually-hidden">개의 포크</span></li>
+        <li><svg class="meta-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v.878A2.25 2.25 0 0 0 5.75 8.5h1.5v2.128a2.251 2.251 0 1 0 1.5 0V8.5h1.5a2.25 2.25 0 0 0 2.25-2.25v-.878a2.25 2.25 0 1 0-1.5 0v.878a.75.75 0 0 1-.75.75h-4.5A.75.75 0 0 1 5 6.25v-.878Zm3.75 7.378a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm3-8.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z"/></svg> ${forks}<span class="visually-hidden">개의 포크</span></li>
         <li><time datetime="${updatedAt.toISOString()}">${formatDate(updatedAt)}</time></li>
       </ul>
       ${homepage ? `<a class="project-card__link" href="${escapeHTML(homepage)}" target="_blank" rel="noopener noreferrer">Demo ↗</a>` : ''}
