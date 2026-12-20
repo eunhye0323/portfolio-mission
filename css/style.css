@@ -707,6 +707,17 @@ textarea {
   color: var(--color-text-muted);
 }
 
+.project-card__link {
+  align-self: flex-start;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-card__link:hover {
+  text-decoration: underline;
+}
+
 /* 언어 색상 점 — 인라인 style 대신 data-lang 속성 선택자로 색을 지정 */
 .lang-dot {
   --dot: #8b95a7;
