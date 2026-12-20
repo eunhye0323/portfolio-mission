@@ -16,9 +16,11 @@
   const menu = document.querySelector('#nav-menu');
   const hamburger = document.querySelector('#hamburger');
   const navLinks = document.querySelectorAll('.nav__link');
+  const resumeLinks = document.querySelectorAll('.resume-nav a');
+  const resumeSections = [...resumeLinks].map((link) => document.querySelector(link.hash));
   const scrollTopBtn = document.querySelector('#scroll-top');
 
-  const render = ({ menuOpen, scrolled, showTop, currentId, atFooter }) => {
+  const render = ({ menuOpen, scrolled, showTop, currentId, resumeId, atFooter }) => {
     // a. 햄버거 메뉴: 같은 클래스('active')를 상태에 맞춰 토글
     menu.classList.toggle('active', menuOpen);
     hamburger.classList.toggle('active', menuOpen);
@@ -39,10 +41,15 @@
       if (isCurrent) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+
+    resumeLinks.forEach((link) => {
+      if (link.hash === `#${resumeId}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   };
 
   const navState = createState(
-    { menuOpen: false, scrolled: false, showTop: false, currentId: '', atFooter: false },
+    { menuOpen: false, scrolled: false, showTop: false, currentId: '', resumeId: '', atFooter: false },
     render,
   );
 
@@ -88,15 +95,23 @@
   // ---- c/d. scroll 이벤트: requestAnimationFrame으로 프레임당 1번만 계산 ----
   const syncScroll = () => {
     const y = window.scrollY;
+    // 이력서의 짧은 항목도 링크 클릭 직후 해당 제목이 선택되도록 헤더 아래를 기준으로 삼는다.
+    const headerHeight = header.offsetHeight;
+    const readingLine = headerHeight + 48;
+    const resumeId = resumeSections.findLast((section) => {
+      const { top, bottom } = section.getBoundingClientRect();
+      return top <= readingLine && bottom > headerHeight;
+    })?.id ?? '';
     // 짧은 푸터는 화면 중앙에 닿지 않아도 Social 링크로 도착하면 강조한다.
     const next = {
+      resumeId,
       scrolled: y >= NAV_SCROLL_THRESHOLD,
       showTop: y >= TOP_BTN_THRESHOLD,
       atFooter: location.hash === '#footer' && y + innerHeight >= document.documentElement.scrollHeight - 1,
     };
-    const { scrolled, showTop, atFooter } = navState.getState();
+    const current = navState.getState();
     // 값이 실제로 바뀔 때만 setState → 불필요한 렌더링 방지
-    if (next.scrolled !== scrolled || next.showTop !== showTop || next.atFooter !== atFooter) {
+    if (Object.keys(next).some((key) => next[key] !== current[key])) {
       navState.setState(next);
     }
   };
@@ -128,7 +143,7 @@
       },
       { rootMargin: '-50% 0px -50% 0px' },
     );
-    document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
+    document.querySelectorAll('main > section[id]').forEach((section) => sectionObserver.observe(section));
   }
 
   // Footer 연도
