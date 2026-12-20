@@ -400,7 +400,7 @@ textarea {
 
 .subsection__title {
   font-size: var(--fs-h3);
-  margin: 0;
+  margin: var(--space-7) 0 var(--space-4);
 }
 
 /* ---------- 6. Hero ---------- */
@@ -430,10 +430,6 @@ textarea {
 .hero__title {
   font-size: var(--fs-h1);
   letter-spacing: -0.02em;
-}
-
-.hero__name {
-  white-space: nowrap;
 }
 
 .hero__typing {
@@ -501,130 +497,70 @@ textarea {
   font-weight: 500;
 }
 
-.expertise-title {
-  margin: var(--space-5) 0 var(--space-3);
-  font-size: var(--fs-base);
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
 }
 
-/* 이력서 목차는 좁은 화면에서 본문 위에, 데스크톱에서 본문 왼쪽에 배치한다. */
-.resume {
+.facts__item {
   display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-7);
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.facts dt {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
-.resume-nav p {
-  margin: 0 0 var(--space-3);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--color-text-muted);
-}
-
-.resume-nav ol {
+.timeline {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  border-left: 1px solid var(--color-border);
+  gap: var(--space-5);
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--color-border);
 }
 
-.resume-nav a {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  margin-left: -1px;
-  border-left: 2px solid transparent;
+.timeline__item {
+  position: relative;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-5) - 7px);
+  top: 0.45em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-bg);
+}
+
+.timeline time {
+  font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: background-color var(--transition), border-color var(--transition);
-}
-
-.resume-nav a:hover,
-.resume-nav a[aria-current] {
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-strong);
-}
-
-.resume-nav span,
-.resume-title span,
-.project-number {
   color: var(--color-primary);
-  font: 500 var(--fs-sm) var(--font-mono);
 }
 
-.resume-body section {
-  scroll-margin-top: var(--space-5);
-}
-
-.resume-body section + section {
-  margin-top: var(--space-7);
-}
-
-.resume-title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding-bottom: var(--space-3);
-  border-bottom: 2px solid var(--color-text);
-  font-size: 1.5rem;
-}
-
-.record {
-  padding-block: var(--space-4);
-}
-
-.record + .record {
-  border-top: 1px solid var(--color-border);
-}
-
-.record-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-4);
-}
-
-.record h4,
-.record cite {
-  font-weight: 700;
+.timeline h4 {
+  margin: var(--space-1) 0;
   font-size: var(--fs-base);
-  font-style: normal;
-  line-height: 1.55;
 }
 
-.record p,
-.period {
+.timeline p {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: var(--fs-sm);
-}
-
-.period {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.record > p {
-  margin-top: var(--space-1);
-}
-
-.publication-type {
-  padding-left: var(--space-3);
-  margin-top: var(--space-5);
-  border-left: 3px solid var(--color-primary);
-}
-
-.record a {
-  color: inherit;
-  text-decoration-color: var(--color-text-muted);
-  text-underline-offset: 0.2em;
-}
-
-.record a:hover {
-  color: var(--color-primary);
 }
 
 /* ---------- 8. Skills ---------- */
@@ -668,72 +604,6 @@ textarea {
 }
 
 /* ---------- 9. Projects (Grid + 상태 UI) ---------- */
-.project-number {
-  vertical-align: middle;
-}
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-}
-
-#repositories {
-  scroll-margin-top: var(--space-5);
-}
-
-.portfolio-link {
-  font-size: var(--fs-sm);
-  text-underline-offset: 0.25em;
-}
-
-.featured {
-  display: grid;
-  gap: var(--space-5);
-  margin-block: var(--space-4) var(--space-7);
-}
-
-.featured a {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-}
-
-.featured a:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.featured img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: white;
-}
-
-.featured-copy {
-  padding: var(--space-4);
-  font-weight: 700;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.featured-copy small {
-  display: block;
-  margin-bottom: var(--space-2);
-  color: var(--color-primary-strong);
-  font-weight: 500;
-}
-
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -933,11 +803,6 @@ textarea {
 .contact {
   display: grid;
   gap: var(--space-5);
-}
-
-#contact-note {
-  color: var(--color-text-muted);
-  font-size: var(--fs-sm);
 }
 
 .form {
@@ -1155,12 +1020,8 @@ textarea {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .resume-nav ol {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .featured {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .footer__inner {
@@ -1190,25 +1051,17 @@ textarea {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .resume {
-    grid-template-columns: 184px minmax(0, 1fr);
-    gap: var(--space-7);
+  .timeline {
+    grid-template-columns: repeat(3, 1fr);
+    padding-left: 0;
+    padding-top: var(--space-5);
+    border-left: none;
+    border-top: 2px solid var(--color-border);
   }
 
-  .resume-nav {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-5));
-    align-self: start;
-    max-height: calc(100dvh - var(--header-height) - var(--space-7));
-    overflow-y: auto;
-  }
-
-  .resume-nav ol {
-    grid-template-columns: 1fr;
-  }
-
-  .featured {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .timeline__item::before {
+    left: 0;
+    top: calc(-1 * var(--space-5) - 7px);
   }
 
   .contact {

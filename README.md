@@ -9,21 +9,13 @@
 | 배포 URL | **https://eunhye0323.github.io/portfolio-mission/** (GitHub Pages, `main` 브랜치 루트) |
 | 저장소 | https://github.com/eunhye0323/portfolio-mission |
 | 사용 기술 | HTML5 (시맨틱 마크업), CSS3 (CSS 변수, Flexbox, Grid, 미디어쿼리, transition), JavaScript ES6+ (DOM API, fetch, async/await, Intersection Observer, localStorage) |
-| 외부 서비스 | Google Fonts (Noto Sans KR, JetBrains Mono), GitHub API (공개 저장소), Formspree (문의 메일) |
+| 외부 리소스 | Google Fonts (Noto Sans KR, JetBrains Mono)만 사용 — 허용 범위 |
 | 사용하지 않은 것 | React / Vue / jQuery / Bootstrap / Tailwind 등 모든 라이브러리·프레임워크, 빌드 도구 |
 | 개발 환경 | VS Code + Live Server (`.vscode/` 에 권장 확장·포트 설정 포함), 최신 Chrome |
 
 ---
 
 ## 1. 스크린샷
-
-기존 [포트폴리오](https://eunhye0323.github.io/)의 이력서 목차를 따라 **학력 → 연구 경력 → 논문 → 수상 → 교육 이수 → 장학 → 프로젝트** 순서로 정리했습니다. 상단 About에서 이력서 목차를 볼 수 있습니다. 학력은 학교와 학위 과정, 연구 경력은 연구실과 연구 주제별로 구분했습니다.
-
-Projects에는 기존 포트폴리오의 대표작 4개와 GitHub API에서 불러오는 공개 저장소를 나누어 표시합니다. 대표작은 각 상세 페이지로 연결되며 GitHub 요청이 실패해도 열람할 수 있습니다.
-
-| 이력서 목차와 학력 | 대표 프로젝트와 공개 저장소 |
-| --- | --- |
-| ![이력서 목차와 학력, 연구 경력](docs/screenshots/resume-preview.jpg) | ![대표 프로젝트 4개와 GitHub 언어 필터](docs/screenshots/projects-preview.jpg) |
 
 ### 데스크톱 (1440px) — 라이트 / 다크
 
@@ -70,8 +62,8 @@ portfolio-mission/
 │   ├── reveal.js         # Intersection Observer 스크롤 애니메이션
 │   ├── typing.js         # Hero 타이핑 효과 (보너스)
 │   ├── projects.js       # GitHub API 연동, 로딩/성공/에러/빈 상태, 언어 필터 (보너스)
-│   └── form.js           # Contact 폼 검증과 Formspree 전송, 응답 처리
-├── images/               # 프로필 사진, 로고/파비콘, projects/ 대표 프로젝트 이미지
+│   └── form.js           # Contact 폼 유효성 검사
+├── images/               # 프로필 사진, 로고/파비콘
 ├── docs/screenshots/     # README용 스크린샷
 ├── .vscode/              # Live Server 권장 확장 및 설정
 └── .nojekyll             # GitHub Pages에서 Jekyll 처리 비활성화
@@ -105,7 +97,7 @@ portfolio-mission/
 | 7 | `bd22f09` | (보너스) Hero 타이핑 효과 |
 | 8 | `6a6d87f` | 검증 중 발견한 시각적 문제 수정 (모노 폰트 한글 폴백, 포크 아이콘, 중복 설명 숨김) |
 | 9 | `59850b3` | README 보고서 및 스크린샷 |
-| 10 | `a31fc28` | 모바일 퍼스트 설계 근거 정리, 작은 화면과 카드 효과 개선, Social 연결, 이메일 검증 보완 |
+| 10 | — | 모바일 퍼스트 설계 근거 정리, 작은 화면과 카드 효과 개선, Social 연결, 이메일 검증 보완 |
 
 ---
 
@@ -117,17 +109,17 @@ portfolio-mission/
 | [index.html](index.html) | 콘텐츠의 읽기 순서와 의미를 정하고, 프로젝트 목록과 오류 문구가 들어갈 자리를 마련합니다. |
 | [css/style.css](css/style.css) | 레이아웃, 테마, 화면 너비와 상태에 따른 표시 방식을 정의합니다. |
 | [js/](js/) | 사용자 입력과 API 응답을 받아 상태를 바꾸고 DOM을 갱신합니다. 파일별 역할은 2절에 정리했습니다. |
-| [images/](images/) | 프로필 사진, 로고와 대표 프로젝트 썸네일을 보관합니다. |
+| [images/](images/) | 프로필 사진과 로고를 보관합니다. |
 | 외부 스타일시트·JS 연결 | `<link rel="stylesheet" href="css/style.css">`, `<script src="js/*.js" defer>` |
 | VS Code + Live Server | `.vscode/extensions.json`(Live Server 권장), `.vscode/settings.json`(포트 5500) |
 
 ### 4-2. HTML 구조 (시맨틱 마크업)
 | 요구 사항 | 구현 |
 | --- | --- |
-| 시맨틱 태그 | `<header>` › `<nav>` / `<main>` › 상위 `<section>` 5개와 About 안의 이력서 섹션 6개 / `<article>` (경력 항목, 스킬 카드, 프로젝트 카드) / `<footer>` 외에 `<figure>`, `<ol>`, `<time>` 사용 |
-| 6개 섹션 | `#hero`(인사말 + CTA 2개), `#about`(소개 + 프로필 이미지 + 이력서), `#skills`, `#projects`(대표 프로젝트 + GitHub API 카드), `#contact`(폼), `#footer`(저작권 + GitHub/LinkedIn) |
+| 시맨틱 태그 | `<header>` › `<nav>` / `<main>` › `<section>` ×5 / `<article>` (경력 항목, 스킬 카드, 프로젝트 카드) / `<footer>` 외에 `<figure>`, `<dl>`, `<ol>`, `<time>` 사용 |
+| 6개 섹션 | `#hero`(인사말 + CTA 2개), `#about`(소개 + 프로필 이미지 + 경력), `#skills`, `#projects`(API 카드), `#contact`(폼), `#footer`(저작권 + GitHub/LinkedIn) |
 | 앵커 내비게이션 | 로고 → `#hero`, About · Skills · Projects · Contact → 각 본문 섹션, Social → `#footer` |
-| 의미 있는 `alt` | 프로필: "최은혜 프로필 사진". 대표 프로젝트의 이미지에는 연구 결과나 화면 구성을 설명했습니다. 로고 옆에 이름 텍스트가 이미 있으므로 로고 이미지는 장식용 `alt=""` 처리 |
+| 의미 있는 `alt` | 프로필: "정장 차림으로 정면을 바라보며 미소 짓는 최은혜의 프로필 사진". 로고 옆에 이름 텍스트가 이미 있으므로 로고 이미지는 장식용 `alt=""` 처리 |
 | `<label for>` ↔ `id` | `name` / `email` / `message` 3쌍 모두 일치, 에러 문구는 `aria-describedby`로 연결 |
 
 **시맨틱 태그를 선택한 이유**
@@ -164,9 +156,9 @@ portfolio-mission/
 | --- | --- |
 | 768px 미만 | 본문 폭과 터치 공간을 확보하기 위해 메뉴를 햄버거로 접고 About·Skills·Contact를 한 열로 쌓습니다. |
 | 768~1023px | 가로 메뉴와 사진 옆 소개문을 놓을 폭이 확보됩니다. Skills를 두 열로 나눕니다. |
-| 1024px 이상 | 이력서 목차는 본문 왼쪽에 고정하고 Skills와 대표 프로젝트를 네 열로 펼칩니다. Contact의 안내와 폼을 나란히 배치합니다. |
+| 1024px 이상 | Skills를 네 열로, 경력을 세 열로 펼치고 Contact의 안내와 폼을 나란히 배치합니다. |
 
-화면이 좁아지면 해당 `min-width` 조건이 해제되어 기본 배치로 돌아갑니다. 긴 논문 제목과 공백 없는 저장소 설명은 `.resume`와 `.project-card__desc`에 `overflow-wrap: anywhere`를 적용해 카드 안에서 줄바꿈합니다.
+화면이 좁아지면 해당 `min-width` 조건이 해제되어 기본 배치로 돌아갑니다. 긴 학과명과 공백 없는 저장소 설명은 `.facts dd`와 `.project-card__desc`에 `overflow-wrap: anywhere`를 적용해 카드 안에서 줄바꿈합니다.
 
 #### Flexbox와 Grid 선택 기준
 
@@ -211,7 +203,7 @@ portfolio-mission/
 
 * scroll 이벤트는 `requestAnimationFrame`으로 프레임당 1번만 계산하고, 값이 실제로 바뀔 때만 `setState`해 불필요한 렌더링을 막았습니다.
 * **테마 적용 순서**는 저장한 선택을 우선하고, 저장값이 없으면 운영체제 설정을 따르는 방식입니다. 직접 토글하기 전에는 `prefers-color-scheme`의 변경도 실시간으로 반영합니다.
-* 화면 중앙에 걸친 상위 섹션의 메뉴를 강조합니다. 이력서 목차는 고정 헤더 아래에 보이는 항목을 별도로 강조합니다. Social 링크로 문서 끝에 도착하면 푸터가 화면 중앙에 닿지 않아도 Social을 강조합니다.
+* 화면 중앙에 걸친 섹션의 메뉴를 강조합니다. Social 링크로 문서 끝에 도착하면 푸터가 화면 중앙에 닿지 않아도 Social을 강조합니다.
 * 등장 애니메이션은 `translate`로, 카드 hover는 `transform`으로 분리해 등장 후에도 카드 이동과 그림자 전환을 유지합니다.
 * 접근성: `prefers-reduced-motion` 사용자는 부드러운 스크롤·fade·타이핑 애니메이션을 끕니다. JS가 꺼져 있으면 `.reveal` 요소가 숨겨지지 않도록 `html.js-reveal` 클래스가 있을 때만 숨김 스타일을 적용합니다.
 
@@ -229,16 +221,9 @@ portfolio-mission/
 | --- | --- |
 | 처음 입력 | 입력란에서 처음 포커스가 벗어나기 전까지 오류를 숨깁니다. |
 | 필드를 벗어난 뒤 | `focusout`에서 `touched`를 표시하고 이후 `input`마다 재검사합니다. 각 칸 아래의 오류 안내와 `aria-invalid`가 함께 바뀝니다. |
-| 제출 | `event.preventDefault()`로 새로고침을 막고 전체를 검사합니다. 실패하면 첫 오류 칸으로 이동하고, 통과하면 Formspree에 전송합니다. |
-| 응답 대기 | 제출 버튼을 비활성화하고 입력란을 읽기 전용으로 전환해 중복 제출과 전송 중 수정을 막습니다. |
-| 접수 성공 | HTTP 성공 응답과 JSON의 `ok: true`를 확인하면 성공 문구를 표시하고 폼을 초기화합니다. |
-| 실패 또는 확인 불가 | 입력값을 유지하고 다시 편집할 수 있게 합니다. 요청 제한(429)은 별도로 안내합니다. 연결 오류나 15초 시간 초과 시 중복 접수를 피하기 위해 자동으로 재전송하지 않습니다. |
+| 제출 | `event.preventDefault()`로 새로고침을 막고 전체를 검사합니다. 실패하면 첫 오류 칸으로 이동하고, 성공하면 결과를 표시하고 폼을 초기화합니다. |
 
-**문의 이메일 전송**
-
-[index.html](index.html)의 `#contact-form`에 [Formspree 폼 주소](https://formspree.io/html/)를 `action`으로 지정했습니다. [js/form.js](js/form.js)는 `FormData`로 이름, 회신 이메일, 메시지와 고정 제목을 묶어 `fetch`로 POST합니다. 수신자는 Formspree에서 관리하며, [알림 메일의 회신 주소](https://help.formspree.io/articles/building-your-form/special-fields)는 방문자가 입력한 `email`입니다.
-
-유효한 문의를 제출하면 실제로 Formspree에 전달됩니다. Projects의 `?demo=` 옵션은 문의 폼에 영향을 주지 않습니다.
+현재는 실제 전송이 없는 **데모 폼**입니다. 입력 전 안내와 성공 메시지에 이 점을 표시합니다.
 
 ### 4-7. ES6+ 문법 & 배열 메서드
 | 문법 | 사용 위치 |
@@ -303,7 +288,7 @@ const createState = (initialState, render) => {
 | `projects.js` | 첫 요청, 재시도, 응답 수신 | `status`, `projects`, `error` | 로딩·목록·빈 상태·오류 안내 전환 |
 | `projects.js` | 언어 버튼 클릭 | `filter` | 선택 버튼과 카드 목록 갱신 |
 | `form.js` | 입력, 포커스 이동, 제출 | `values`, `errors`, `touched`, `status` | 필드별 오류·버튼·결과 메시지 갱신 |
-| `nav.js` | 메뉴 클릭, 스크롤, 섹션 진입 | `menuOpen`, `scrolled`, `showTop`, `currentId`, `resumeId`, `atFooter` | 메뉴, 헤더 배경, 상단 이동 버튼, 현재 링크 갱신 |
+| `nav.js` | 메뉴 클릭, 스크롤, 섹션 진입 | `menuOpen`, `scrolled`, `showTop`, `currentId`, `atFooter` | 메뉴, 헤더 배경, 상단 이동 버튼, 현재 링크 갱신 |
 
 ---
 
@@ -313,7 +298,7 @@ const createState = (initialState, render) => {
 | --- | --- | --- |
 | 1. 프로젝트 언어별 필터 | ✅ | 응답 데이터에서 언어 목록과 개수를 계산해 버튼 생성, `array.filter()`로 목록 갱신 |
 | 2. 타이핑 효과 | ✅ | Hero에서 "3D Gaussian Splatting → Diffusion Models → …"를 한 글자씩 쓰고 지움 (`setTimeout` 루프). 스크린리더에는 전체 문구를 숨김 텍스트로 제공 |
-| 3. 폼 실제 전송 | Formspree 연동 | 별도 라이브러리 없이 브라우저에서 문의를 POST하고 접수 결과에 따라 성공·오류 안내를 표시합니다. |
+| 3. 폼 실제 전송 | ⚠️ 코드만 준비 | `js/form.js`의 `FORM_ENDPOINT`에 Formspree 주소를 넣으면 `fetch POST`로 실제 전송됩니다. 현재는 계정이 없어 비워 두었고, 비어 있으면 0.8초 뒤 성공으로 처리(시뮬레이션)합니다 |
 | 4. 시스템 다크 모드 감지 | ✅ | 저장된 설정이 없으면 `matchMedia('(prefers-color-scheme: dark)')`를 따르고, OS 설정이 바뀌면 실시간 반영. 사용자가 직접 고르면 그 선택이 우선 |
 
 ---
@@ -326,21 +311,18 @@ const createState = (initialState, render) => {
 
 ## 7. 검증 결과
 
-2026년 12월 21일에 Playwright와 Chromium 161로 로컬 수정본을 검증했습니다. 공개 GitHub API에서 받은 응답을 재사용하고 실패·지연·빈 목록은 모의 응답으로 확인했습니다.
+2026년 12월 20일에 Playwright와 Chromium 161로 로컬 수정본을 검증했습니다. 공개 GitHub API에서 받은 응답을 재사용하고 실패·지연·빈 목록은 모의 응답으로 확인했습니다.
 
 | 확인 항목 | 검증 결과 |
 | --- | --- |
 | 반응형 | 320, 360, 375, 390, 430, 767, 768, 820, 1023, 1024, 1280, 1440px에서 문서 너비와 화면 너비가 일치했습니다. 767px까지 햄버거가 보이고 768px부터 가로 메뉴로 바뀌었습니다. |
 | 메뉴와 이동 | 햄버거를 누르면 메뉴가 열리고 다시 누르거나 링크를 선택하면 닫혔습니다. 로고와 메뉴로 6개 영역에 도착했고 667×320px 가로 화면에서도 Social로 이동했습니다. |
-| 이력서 | 데스크톱, 태블릿, 모바일에서 목차 7개가 해당 제목으로 이동했고, 대표 프로젝트 4개 이미지가 모두 로드됐습니다. |
 | 스크롤 | 59→60px에서 헤더 배경이 바뀌고 299→300px에서 상단 이동 버튼이 나타났습니다. 버튼을 누르면 0px로 돌아갔습니다. |
 | 카드 효과 | 등장 후 마우스를 올리면 스킬 카드는 4px, 프로젝트 카드는 6px 올라가고 그림자가 바뀌었습니다. 동작 줄이기 설정에서는 등장 애니메이션이 꺼졌습니다. |
 | 테마 | 저장값이 없을 때 시스템 변경을 반영하고, 직접 다크 모드를 선택하면 새로고침 후에도 선택이 유지됐습니다. |
 | 프로젝트 | 검증에 사용한 응답에서 포크를 제외한 카드 20개가 나타났고 Python 선택 시 2개, 전체 선택 시 20개로 돌아왔습니다. 실제 개수는 저장소에 따라 달라집니다. |
 | 상태 UI | 로딩·빈 목록·네트워크 실패·HTTP 500·403 한도 초과를 구분했습니다. 403에서 재시도 가능 시각이 표시됐고 다시 시도하면 목록이 복구됐습니다. |
-| 폼 검증 | 빈 제출, 잘못된 이메일(`a@b..com`), 10자 미만 메시지에 필드별 오류가 표시됐습니다. |
-| 모의 전송 | 브라우저에서 요청을 가로채 한글 본문과 회신 주소, 중복 제출 방지, 422·429·500 오류와 연결 실패·시간 초과 시 입력값 보존을 확인했습니다. |
-| 실제 전송 | 2026년 12월 21일 01:15 KST에 로컬 Contact 폼에서 테스트 문의 1건을 보냈습니다. Formspree가 HTTP 200과 `ok: true`를 반환했고, 화면에 접수 안내가 표시되고 폼이 초기화됐습니다. 수신함 도착 여부는 확인하지 않았습니다. |
+| 폼 | 빈 제출 시 오류 3개와 첫 필드 포커스를 확인했습니다. `a@b..com`과 10자 미만 메시지는 오류가 표시됐고, 올바른 입력으로 수정하면 성공 안내와 폼 초기화를 확인했습니다. |
 
 **직접 확인하는 방법** — 프로젝트 루트에서 Live Server를 실행한 뒤 개발자 도구로 화면 너비를 바꿔 봅니다. 콘솔에서 `document.documentElement.scrollWidth === window.innerWidth`가 참인지 확인합니다. 주소 뒤에 `?demo=loading`, `?demo=empty`, `?demo=error`를 각각 붙이면 요청 없이 세 상태를 재현할 수 있습니다. 오류 화면에서 다시 시도를 누르면 실제 API를 호출합니다.
 
@@ -350,7 +332,7 @@ const createState = (initialState, render) => {
 
 * 테마 스크립트도 `defer`로 연결했기 때문에, 저장된 테마가 다크인 경우 아주 느린 환경에서는 첫 페인트 순간 라이트 화면이 잠깐 보일 수 있습니다. (`<head>`의 동기 스크립트로 해결 가능하지만 "defer 연결" 요구를 우선했습니다.)
 * GitHub API 응답을 캐싱하지 않으므로 짧은 시간에 60번 넘게 새로고침하면 레이트 리밋 에러 화면이 나옵니다. `sessionStorage` 캐시를 두면 줄일 수 있습니다.
-* 문의 접수 성공은 Formspree가 요청을 수락했다는 의미입니다. 알림 이메일의 최종 수신 여부는 수신함에서 확인할 수 있습니다.
+* 폼 실제 전송(보너스 3)은 Formspree 엔드포인트를 넣어야 동작합니다.
 
 ---
 

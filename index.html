@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Eunhye Choi Portfolio">
+  <meta name="description" content="2D/3D 생성형 AI와 3D Gaussian Splatting을 연구하는 최은혜의 포트폴리오">
   <meta name="color-scheme" content="light dark">
   <title>Eunhye Choi | Portfolio</title>
   <link rel="icon" type="image/png" href="images/logo-64.png">
@@ -58,13 +58,13 @@
     <!-- ===================== Hero ===================== -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
-        <p class="hero__eyebrow">Portfolio</p>
-        <h1 class="hero__title" id="hero-title">안녕하세요,<br>AI Researcher <span class="hero__name"><span class="accent">최은혜</span>입니다.</span></h1>
+        <p class="hero__eyebrow">Hello!</p>
+        <h1 class="hero__title" id="hero-title">안녕하세요,<br>저는 <span class="accent">최은혜</span>입니다.</h1>
         <p class="hero__typing">
-          <span class="visually-hidden">연구 분야: Diffusion Models, Gaussian Splatting, 3D Reconstruction</span>
+          <span class="visually-hidden">연구 관심 분야: Diffusion Models, 3D Gaussian Splatting, Neural Rendering, 3D Reconstruction</span>
           <span class="hero__typing-prefix" aria-hidden="true">I work on </span><span class="hero__typing-text" id="typing-text" aria-hidden="true">3D Gaussian Splatting</span><span class="hero__caret" aria-hidden="true"></span>
         </p>
-        <p class="hero__desc">2D 이미지로부터 3D 공간과 콘텐츠를 만드는 기술을 연구하는 KAIST 전산학부 석사과정 최은혜입니다.</p>
+        <p class="hero__desc">2D 이미지로부터 3D 공간과 콘텐츠를 만드는 기술을 연구하는 KAIST 전산학부 석사과정생입니다.</p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
           <a class="btn btn--ghost" href="#contact">연락하기</a>
@@ -79,161 +79,54 @@
 
         <div class="about">
           <figure class="about__photo reveal">
-            <img src="images/profile.jpg" alt="최은혜 프로필 사진" width="720" height="926" loading="lazy">
+            <img src="images/profile.jpg" alt="정장 차림으로 정면을 바라보며 미소 짓는 최은혜의 프로필 사진" width="720" height="926" loading="lazy">
           </figure>
 
           <div class="about__body reveal">
             <p class="about__lead">KAIST 전산학부 석사과정에 재학 중이며, Computer Graphics and Visualization 연구실에서 2D/3D 생성형 AI를 연구하고 있습니다.</p>
-            <p>실제 환경에서 촬영된 제한된 수의 2D 이미지로부터 Diffusion Model과 3D Gaussian Splatting을 활용해 3D 공간과 콘텐츠를 생성하는 연구를 수행하고 있습니다. 학부에서는 디지털미디어와 소프트웨어를 함께 공부하며 게임 및 XR 콘텐츠 연구를 수행했습니다.</p>
+            <p>실제 환경에서 촬영된 제한된 수의 2D 이미지로부터 Diffusion Model과 3D Gaussian Splatting을 활용해 3D 공간과 콘텐츠를 생성하는 연구를 수행하고 있습니다. 학부에서는 디지털미디어와 소프트웨어를 함께 공부하며 게임·XR·HCI 연구를 경험했습니다.</p>
 
-            <h3 class="expertise-title">전문 분야</h3>
-            <ul class="chips">
-              <li class="chip">LLM / VLM</li>
-              <li class="chip">Diffusion Models</li>
-              <li class="chip">3D Gaussian Splatting</li>
-              <li class="chip">3D Reconstruction</li>
-            </ul>
+            <dl class="facts">
+              <div class="facts__item">
+                <dt>소속</dt>
+                <dd>KAIST 전산학부 · 메타버스대학원 (M.S.)</dd>
+              </div>
+              <div class="facts__item">
+                <dt>학부</dt>
+                <dd>아주대학교 디지털미디어 · 소프트웨어및컴퓨터공학</dd>
+              </div>
+              <div class="facts__item">
+                <dt>관심 분야</dt>
+                <dd>Diffusion Models, 3D Gaussian Splatting, 3D Reconstruction</dd>
+              </div>
+            </dl>
           </div>
         </div>
 
-        <div class="resume">
-          <nav class="resume-nav" aria-label="이력서 목차">
-            <p>이력서 목차</p>
-            <ol>
-              <li><a href="#education"><span>01</span>학력</a></li>
-              <li><a href="#experience"><span>02</span>연구 경력</a></li>
-              <li><a href="#publications"><span>03</span>논문</a></li>
-              <li><a href="#awards"><span>04</span>수상</a></li>
-              <li><a href="#training"><span>05</span>교육 이수</a></li>
-              <li><a href="#scholarships"><span>06</span>장학</a></li>
-              <li><a href="#projects"><span>07</span>프로젝트</a></li>
-            </ol>
-          </nav>
-
-          <div class="resume-body">
-            <section id="education" aria-labelledby="education-title">
-              <h3 class="resume-title reveal" id="education-title"><span>01</span>학력</h3>
-              <article class="record reveal">
-                <div class="record-head">
-                  <h4>한국과학기술원 (KAIST)</h4>
-                  <p class="period"><time datetime="2024-09">2024.09</time> – 현재</p>
-                </div>
-                <p>전산학부 석사과정</p>
-              </article>
-              <article class="record reveal">
-                <div class="record-head">
-                  <h4>아주대학교</h4>
-                  <p class="period"><time datetime="2020-03">2020.03</time> – <time datetime="2024-08">2024.08</time></p>
-                </div>
-                <p>디지털미디어학과 학사</p>
-              </article>
-            </section>
-
-            <section id="experience" aria-labelledby="experience-title">
-              <h3 class="resume-title reveal" id="experience-title"><span>02</span>연구 경력</h3>
-              <article class="record reveal">
-                <div class="record-head">
-                  <h4>KAIST Computer Graphics and Visualization Lab</h4>
-                  <p class="period">2025.03 – 현재</p>
-                </div>
-                <p>희소 시점 3D 재구성, 신장 형상 변화 분석, 종단 뇌 MRI 합성 및 평가, 햅틱 렌더링 연구</p>
-              </article>
-              <article class="record reveal">
-                <div class="record-head">
-                  <h4>KAIST Games and Life Lab</h4>
-                  <p class="period">2024.09 – 2025.02</p>
-                </div>
-                <p>게임 접근성 향상을 위한 음성·이미지 기반 대화형 AI 서비스 GAIA 개발 및 평가</p>
-              </article>
-              <article class="record reveal">
-                <div class="record-head">
-                  <h4>아주대학교 Interactive Entertainment Lab</h4>
-                  <p class="period">2021.12 – 2024.08</p>
-                </div>
-                <p>생성형 AI 기반 디지털 에셋 제작, EEG 게임 인터페이스, 시니어케어 소셜 에이전트와 AI 교육 모델 연구</p>
-              </article>
-            </section>
-
-            <section id="publications" aria-labelledby="publications-title">
-              <h3 class="resume-title reveal" id="publications-title"><span>03</span>논문</h3>
-              <h4 class="publication-type">학회</h4>
-              <ul class="publications">
-                <li class="record reveal">
-                  <cite lang="en">TouchArt: Vibrotactile Interaction for Color Perception in Virtual Painting</cite>
-                  <p>IEEE World Haptics Conference 2025 · Hands-On Demonstrations</p>
-                </li>
-                <li class="record reveal">
-                  <cite lang="en"><a href="https://dl.acm.org/doi/10.1145/3706599.3719723" target="_blank" rel="noopener noreferrer">Press Start to Continue: A Thematic Analysis of the Iterative Process of Hardcore Players with Disabilities Adapting to Gameplay Difficulties</a></cite>
-                  <p>ACM CHI 2025 · Late Breaking Work</p>
-                </li>
-                <li class="record reveal">
-                  <cite>게임 접근성 향상을 위한 RAG 적용 LLM 챗봇 GAIA 개발 및 평가</cite>
-                  <p>2025 한국HCI학회</p>
-                </li>
-                <li class="record reveal">
-                  <cite lang="en">Prompting-Based LLM Framework for Ethical Decision-Making in the Trolley Dilemma: Embedding Hofstede's Cultural Dimension Theory (PLETH)</cite>
-                  <p>2024 한국인공지능학회 추계학술대회</p>
-                </li>
-              </ul>
-              <h4 class="publication-type">저널</h4>
-              <div class="record reveal">
-                <cite lang="en"><a href="https://link.springer.com/article/10.1007/s11257-026-09451-x" target="_blank" rel="noopener noreferrer">The Effects of Personalisation in Exergames: A Systematic Review</a></cite>
-                <p>User Modeling and User-Adapted Interaction · 게재 승인</p>
-              </div>
-              <h4 class="publication-type">단행본</h4>
-              <div class="record reveal">
-                <cite>미래교육 미술교육</cite>
-                <p>최은혜, 안지연 외 · 교육과학사, 2024년 1월, 175–213쪽</p>
-              </div>
-            </section>
-
-            <section id="awards" aria-labelledby="awards-title">
-              <h3 class="resume-title reveal" id="awards-title"><span>04</span>수상</h3>
-              <ul>
-                <li class="record reveal">
-                  <div class="record-head"><h4>가상융합 서비스 개발자 경진대회</h4><time class="period" datetime="2024">2024</time></div>
-                  <p>웅진씽크빅 특별상 · 3위</p>
-                </li>
-                <li class="record reveal">
-                  <div class="record-head"><h4>XR 디바이스 콘텐츠 메이커톤</h4><time class="period" datetime="2023">2023</time></div>
-                  <p>정보통신산업진흥원장상 · 2위</p>
-                </li>
-                <li class="record reveal">
-                  <div class="record-head"><h4>한국게임학회 춘계학술대회</h4><time class="period" datetime="2023">2023</time></div>
-                  <p>우수논문상</p>
-                </li>
-              </ul>
-            </section>
-
-            <section id="training" aria-labelledby="training-title">
-              <h3 class="resume-title reveal" id="training-title"><span>05</span>교육 이수</h3>
-              <article class="record reveal">
-                <div class="record-head"><h4>대전 Codyssey AI 올인원 1기</h4><p class="period">2026.10 – 현재</p></div>
-                <p>과학기술정보통신부 · 이노베이션아카데미</p>
-                <p>Docker 빌드와 배포, CNN 커널 연산을 포함한 Python 프로그래밍</p>
-              </article>
-              <article class="record reveal">
-                <div class="record-head"><h4>LG Aimers 8기</h4><p class="period">2026.01 – 2026.02</p></div>
-                <p>LG그룹 · LG AI Research</p>
-                <p>EXAONE 4.5 모델 경량화 및 성능과 자원 효율 비교</p>
-              </article>
-            </section>
-
-            <section id="scholarships" aria-labelledby="scholarships-title">
-              <h3 class="resume-title reveal" id="scholarships-title"><span>06</span>장학</h3>
-              <ul>
-                <li class="record reveal">
-                  <div class="record-head"><h4>이공계 석사우수장학</h4><p class="period">2025.10 – 2026.08</p></div>
-                  <p>한국장학재단 (KOSAF)</p>
-                </li>
-                <li class="record reveal">
-                  <div class="record-head"><h4>KB Dream Wave 2030 인재육성장학 (A-트랙)</h4><p class="period">2022.07 – 2022.12</p></div>
-                  <p>KB금융그룹 · 사피엔스 4.0</p>
-                </li>
-              </ul>
-            </section>
-          </div>
-        </div>
+        <h3 class="subsection__title reveal">Experience</h3>
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <article>
+              <time datetime="2025-03">2025.03 – 현재</time>
+              <h4>KAIST Computer Graphics and Visualization Lab</h4>
+              <p>희소 시점 3D 재구성, 목적 맞춤형 합성데이터 생성·평가 기술, IITP 정부과제 운영 지원</p>
+            </article>
+          </li>
+          <li class="timeline__item reveal">
+            <article>
+              <time datetime="2024-09">2024.09 – 2025.02</time>
+              <h4>KAIST Games and Life Lab</h4>
+              <p>게임 접근성 향상을 위한 포용적 대화형 AI 서비스(GAIA) 개발 및 평가</p>
+            </article>
+          </li>
+          <li class="timeline__item reveal">
+            <article>
+              <time datetime="2021-12">2021.12 – 2024.08</time>
+              <h4>Ajou Univ. Interactive Entertainment Lab</h4>
+              <p>생성형 AI 기반 디지털 에셋 파이프라인, EEG 기반 게임 인터페이스, 시니어케어 소셜 에이전트 연구</p>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -286,44 +179,10 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title reveal" id="projects-title"><span class="project-number">07</span> Projects</h2>
-          <div class="project-links">
-            <a class="portfolio-link" href="#repositories">GitHub 저장소 ↓</a>
-            <a class="portfolio-link" href="https://eunhye0323.github.io/projects/" target="_blank" rel="noopener noreferrer">포트폴리오 전체 보기 ↗</a>
-          </div>
+          <h2 class="section__title reveal" id="projects-title">Projects</h2>
+          <p class="section__sub reveal">GitHub API로 불러온 저장소 목록입니다.</p>
         </div>
-        <h3 class="subsection__title">대표 프로젝트</h3>
-        <ul class="featured">
-          <li class="reveal">
-            <a href="https://eunhye0323.github.io/WarpinGS/" target="_blank" rel="noopener noreferrer">
-              <img src="images/projects/warpings.jpg" width="3108" height="1172" loading="lazy" alt="WarpinGS의 가상 시점 생성과 3D 복원 결과">
-              <span class="featured-copy"><small>연구 · 3D Reconstruction</small>WarpinGS · 희소 시점 영상으로 3D 표면 복원</span>
-            </a>
-          </li>
-          <li class="reveal">
-            <a href="https://eunhye0323.github.io/projects/mri-longitudinal-generation/" target="_blank" rel="noopener noreferrer">
-              <img src="images/projects/mri.png" width="3035" height="1719" loading="lazy" alt="조건부 확산 모델을 활용한 뇌 MRI 합성 연구">
-              <span class="featured-copy"><small>연구 · Medical Imaging</small>뇌 MRI 합성 연구 및 SSTDV 플랫폼 개발</span>
-            </a>
-          </li>
-          <li class="reveal">
-            <a href="https://eunhye0323.github.io/projects/game-accessibility-ai/" target="_blank" rel="noopener noreferrer">
-              <img src="images/projects/gaia.svg" width="1600" height="1100" loading="lazy" alt="GAIA의 Discord 사용 예시와 시스템 구조">
-              <span class="featured-copy"><small>연구 · Accessibility</small>GAIA · 게임 접근성을 위한 대화형 AI</span>
-            </a>
-          </li>
-          <li class="reveal">
-            <a href="https://eunhye0323.github.io/projects/baekja-chaekgado-xr/" target="_blank" rel="noopener noreferrer">
-              <img src="images/projects/baekja.jpg" width="1281" height="854" loading="lazy" alt="백자와 책가도를 활용한 다중 사용자 XR 전시">
-              <span class="featured-copy"><small>산학협력 · XR</small>백자 제작 및 다중 사용자 XR 책가도 전시</span>
-            </a>
-          </li>
-        </ul>
 
-        <div class="section__head">
-          <h3 class="subsection__title" id="repositories">GitHub 저장소</h3>
-          <p class="section__sub">언어별로 공개 저장소를 모아 볼 수 있습니다.</p>
-        </div>
         <div class="filters" id="project-filters" role="group" aria-label="언어별 프로젝트 필터"></div>
 
         <!-- 로딩 / 에러 / 빈 상태 메시지가 렌더링되는 영역 (스크린리더에 상태 변화를 알림) -->
@@ -337,16 +196,13 @@
       <div class="container contact">
         <div class="contact__intro reveal">
           <h2 class="section__title" id="contact-title">Contact</h2>
-          <p>연구 협업이나 프로젝트에 관해 궁금한 점을 남겨 주세요.</p>
-          <p id="contact-note">보내기를 누르면 이름, 이메일, 메시지가 Formspree를 통해 전달됩니다.</p>
+          <p id="contact-note">연구 협업, 프로젝트 문의 등 무엇이든 편하게 남겨 주세요.</p>
         </div>
 
-        <form class="form reveal" id="contact-form" aria-describedby="contact-note"
-              action="https://formspree.io/f/mzegjdld" method="post">
-          <input type="hidden" name="subject" value="[Portfolio] 연구·프로젝트 문의">
+        <form class="form reveal" id="contact-form" aria-describedby="contact-note" novalidate>
           <div class="form__field">
             <label for="name">이름</label>
-            <input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동" required minlength="2" aria-describedby="name-error">
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동" required aria-describedby="name-error">
             <p class="form__error" id="name-error" aria-live="polite"></p>
           </div>
           <div class="form__field">
@@ -356,7 +212,7 @@
           </div>
           <div class="form__field">
             <label for="message">메시지</label>
-            <textarea id="message" name="message" rows="5" placeholder="문의 내용을 10자 이상 입력해 주세요." required minlength="10" aria-describedby="message-error"></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="문의 내용을 10자 이상 입력해 주세요." required aria-describedby="message-error"></textarea>
             <p class="form__error" id="message-error" aria-live="polite"></p>
           </div>
           <button class="btn btn--primary form__submit" type="submit">보내기</button>
