@@ -1,7 +1,9 @@
 /* ==========================================================================
    Eunhye Choi Portfolio — style.css
    작성 원칙
-   - 모바일 퍼스트: 기본 스타일 = 모바일, 이후 min-width 미디어쿼리로 확장
+   - 모바일 퍼스트: 좁은 화면의 단일 열과 접힌 메뉴를 기본으로 두고 min-width로 확장한다.
+   - 성능: 모바일에서 다단 배치와 이를 되돌리는 규칙을 겹쳐 적용할 필요가 없어
+     초기 CSS 적용과 레이아웃 계산 부담을 줄인다. 이 파일 자체는 모든 화면에서 내려받는다.
    - 브레이크포인트: 768px(태블릿), 1024px(데스크톱)
    - 색상/폰트/간격은 :root CSS 변수로 정의, 다크 모드는 [data-theme="dark"]에서 덮어쓴다
    ========================================================================== */
@@ -286,6 +288,8 @@ textarea {
   top: var(--header-height);
   left: 0;
   right: 0;
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   padding: var(--space-3) var(--space-5) var(--space-5);
@@ -516,6 +520,7 @@ textarea {
 .facts dd {
   margin: 0;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .timeline {
@@ -678,6 +683,7 @@ textarea {
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
 }
 
 .project-card__desc--empty {
@@ -949,15 +955,24 @@ textarea {
 
 /* ---------- 13. Scroll animation (Intersection Observer) ---------- */
 /* reveal.js가 <html>에 .js-reveal을 붙였을 때만 숨김 → JS가 꺼져 있어도 내용은 보인다 */
-.js-reveal .reveal {
+.js-reveal .reveal:not(.is-visible) {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
+/* 등장 효과는 translate, 카드 hover는 transform으로 각각 제어한다. */
 .js-reveal .reveal.is-visible {
-  opacity: 1;
-  transform: none;
+  animation: reveal-up 0.6s ease;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* ---------- 14. Tablet ≥ 768px ---------- */
@@ -974,6 +989,8 @@ textarea {
   /* 태블릿부터는 메뉴를 가로로 펼치고 햄버거 버튼을 숨긴다 */
   .nav__menu {
     position: static;
+    max-height: none;
+    overflow: visible;
     flex-direction: row;
     gap: var(--space-5);
     padding: 0;
@@ -1068,7 +1085,7 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 
-  .js-reveal .reveal {
-    transform: none;
+  .js-reveal .reveal.is-visible {
+    animation: none;
   }
 }

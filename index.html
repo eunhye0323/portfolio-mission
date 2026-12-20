@@ -38,6 +38,7 @@
         <li><a class="nav__link" href="#skills">Skills</a></li>
         <li><a class="nav__link" href="#projects">Projects</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li><a class="nav__link" href="#footer">Social</a></li>
       </ul>
 
       <div class="nav__actions">
@@ -195,10 +196,10 @@
       <div class="container contact">
         <div class="contact__intro reveal">
           <h2 class="section__title" id="contact-title">Contact</h2>
-          <p>연구 협업, 프로젝트 문의 등 무엇이든 편하게 남겨 주세요.</p>
+          <p id="contact-note">연구 협업, 프로젝트 문의 등 무엇이든 편하게 남겨 주세요.</p>
         </div>
 
-        <form class="form reveal" id="contact-form" novalidate>
+        <form class="form reveal" id="contact-form" aria-describedby="contact-note" novalidate>
           <div class="form__field">
             <label for="name">이름</label>
             <input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동" required aria-describedby="name-error">
@@ -222,7 +223,7 @@
   </main>
 
   <!-- ===================== Footer ===================== -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="footer">
     <div class="container footer__inner">
       <p>&copy; <span id="year">2026</span> Eunhye Choi. All rights reserved.</p>
       <ul class="social">

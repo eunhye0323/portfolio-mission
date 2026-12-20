@@ -96,7 +96,8 @@ portfolio-mission/
 | 6 | `55f3633` | GitHub API 연동 (fetch + async/await), 로딩/성공/에러/빈 상태, 언어별 필터 |
 | 7 | `bd22f09` | (보너스) Hero 타이핑 효과 |
 | 8 | `6a6d87f` | 검증 중 발견한 시각적 문제 수정 (모노 폰트 한글 폴백, 포크 아이콘, 중복 설명 숨김) |
-| 9 | — | README 보고서 및 스크린샷 |
+| 9 | `59850b3` | README 보고서 및 스크린샷 |
+| 10 | — | 모바일 퍼스트 설계 근거 정리, 작은 화면과 카드 효과 개선, Social 연결, 이메일 검증 보완 |
 
 ---
 
@@ -105,7 +106,10 @@ portfolio-mission/
 ### 4-1. 프로젝트 기본 구성
 | 요구 사항 | 구현 |
 | --- | --- |
-| `index.html` / `css/` / `js/` / `images/` 분리 | 위 폴더 구조 참고 |
+| [index.html](index.html) | 콘텐츠의 읽기 순서와 의미를 정하고, 프로젝트 목록과 오류 문구가 들어갈 자리를 마련합니다. |
+| [css/style.css](css/style.css) | 레이아웃, 테마, 화면 너비와 상태에 따른 표시 방식을 정의합니다. |
+| [js/](js/) | 사용자 입력과 API 응답을 받아 상태를 바꾸고 DOM을 갱신합니다. 파일별 역할은 2절에 정리했습니다. |
+| [images/](images/) | 프로필 사진과 로고를 보관합니다. |
 | 외부 스타일시트·JS 연결 | `<link rel="stylesheet" href="css/style.css">`, `<script src="js/*.js" defer>` |
 | VS Code + Live Server | `.vscode/extensions.json`(Live Server 권장), `.vscode/settings.json`(포트 5500) |
 
@@ -113,12 +117,21 @@ portfolio-mission/
 | 요구 사항 | 구현 |
 | --- | --- |
 | 시맨틱 태그 | `<header>` › `<nav>` / `<main>` › `<section>` ×5 / `<article>` (경력 항목, 스킬 카드, 프로젝트 카드) / `<footer>` 외에 `<figure>`, `<dl>`, `<ol>`, `<time>` 사용 |
-| 6개 섹션 | `#hero`(인사말 + CTA 2개), `#about`(소개 + 프로필 이미지 + 경력), `#skills`, `#projects`(API 카드), `#contact`(폼), `footer`(저작권 + GitHub/LinkedIn) |
-| 앵커 내비게이션 | `<a href="#about">` … `<a href="#contact">` |
+| 6개 섹션 | `#hero`(인사말 + CTA 2개), `#about`(소개 + 프로필 이미지 + 경력), `#skills`, `#projects`(API 카드), `#contact`(폼), `#footer`(저작권 + GitHub/LinkedIn) |
+| 앵커 내비게이션 | 로고 → `#hero`, About · Skills · Projects · Contact → 각 본문 섹션, Social → `#footer` |
 | 의미 있는 `alt` | 프로필: "정장 차림으로 정면을 바라보며 미소 짓는 최은혜의 프로필 사진". 로고 옆에 이름 텍스트가 이미 있으므로 로고 이미지는 장식용 `alt=""` 처리 |
 | `<label for>` ↔ `id` | `name` / `email` / `message` 3쌍 모두 일치, 에러 문구는 `aria-describedby`로 연결 |
 
-**구조 설계 기준**: 화면의 "영역"이 아니라 **내용의 의미**로 태그를 골랐습니다. 사이트 전체에 반복되는 머리말은 `header`, 페이지 이동 링크 묶음은 `nav`, 페이지의 고유한 본문은 `main` 하나, 제목을 가진 주제 단위는 `section`(각각 `aria-labelledby`로 제목과 연결), 그 자체로 떼어 내도 의미가 통하는 독립 콘텐츠(프로젝트 카드, 경력 한 건, 스킬 묶음)는 `article`로 감쌌습니다. 제목 계층은 `h1`(이름) → `h2`(섹션) → `h3`/`h4` 순서를 지켰습니다. 이렇게 하면 스크린리더가 랜드마크로 이동할 수 있고, 검색엔진과 다른 개발자도 구조를 바로 읽을 수 있습니다.
+**시맨틱 태그를 선택한 이유**
+
+스크린 리더로 주요 영역을 바로 찾을 수 있도록 콘텐츠의 역할에 따라 태그를 골랐습니다.
+
+* `header`에 사이트 이름과 공통 조작 버튼을 모으고, `nav`에 페이지 안에서 이동할 링크를 묶었습니다.
+* `main`에는 이 페이지의 고유한 본문을 한 번만 담았습니다. 주제가 바뀌는 곳마다 `section`을 나누고 `aria-labelledby`로 제목을 연결했습니다.
+* `article`은 프로젝트 한 건, 경력 한 건, 스킬 묶음처럼 따로 읽어도 의미가 통하는 내용에 사용했습니다.
+* `footer`에는 페이지 전체에 적용되는 저작권과 외부 프로필 링크를 모았습니다. Social을 누르면 이 영역으로 이동합니다.
+
+제목은 이름(`h1`), 섹션(`h2`), 세부 주제와 항목(`h3`·`h4`) 순으로 구성했습니다.
 
 ### 4-3. CSS 스타일링
 | 요구 사항 | 구현 (`css/style.css`) |
@@ -133,9 +146,31 @@ portfolio-mission/
 | hover + transition | `.btn`, `.icon-btn`, `.skill-card`, `.project-card`, `.filter-btn`, 링크 |
 | box-shadow | `--shadow-card` / `--shadow-card-hover` 를 카드·폼·버튼에 적용 |
 
-**Flexbox vs Grid 선택 기준**
-* **Flexbox (1차원)**: 한 줄에 요소를 늘어놓고 남는 공간을 나누는 데 씁니다. 내비게이션(로고 ↔ 메뉴), 버튼 묶음, 칩 목록, 카드 메타 정보, 푸터처럼 **콘텐츠 크기에 맞춰 흐르는 배치**에 사용했습니다.
-* **Grid (2차원)**: 행과 열을 동시에 맞춰야 할 때 씁니다. 프로젝트 카드(`auto-fit + minmax`로 화면 폭에 따라 1→2→3열 자동), 스킬 카드(1→2→4열), About(사진 | 본문), Contact(소개 | 폼)처럼 **틀(레이아웃)을 먼저 정하고 내용을 채우는 배치**에 사용했습니다.
+#### 모바일 퍼스트를 선택한 이유와 초기 렌더링 성능
+
+**모바일에서는 첫 화면에 필요한 CSS 규칙을 단순하게 유지해 초기 CSS 적용과 레이아웃 계산 부담을 줄이고자 했습니다.** 예를 들어 Skills는 기본 한 열로 표시합니다. 좁은 화면에서는 데스크톱용 4열을 지정했다가 다시 1열로 덮어쓸 필요가 없습니다. 넓은 화면에 필요한 규칙만 `min-width` 미디어 쿼리로 단계적으로 추가합니다.
+
+모든 화면에서 같은 `style.css`를 다운로드하고 파싱합니다. 미디어 쿼리는 현재 화면에 **적용되는 규칙**을 결정합니다. 실제 전송량이나 렌더링 시간을 측정해 개선 폭을 산출하지는 않았습니다.
+
+| 화면 너비 | 배치와 기준 |
+| --- | --- |
+| 768px 미만 | 본문 폭과 터치 공간을 확보하기 위해 메뉴를 햄버거로 접고 About·Skills·Contact를 한 열로 쌓습니다. |
+| 768~1023px | 가로 메뉴와 사진 옆 소개문을 놓을 폭이 확보됩니다. Skills를 두 열로 나눕니다. |
+| 1024px 이상 | Skills를 네 열로, 경력을 세 열로 펼치고 Contact의 안내와 폼을 나란히 배치합니다. |
+
+화면이 좁아지면 해당 `min-width` 조건이 해제되어 기본 배치로 돌아갑니다. 긴 학과명과 공백 없는 저장소 설명은 `.facts dd`와 `.project-card__desc`에 `overflow-wrap: anywhere`를 적용해 카드 안에서 줄바꿈합니다.
+
+#### Flexbox와 Grid 선택 기준
+
+| 배치 방식 | 적용 위치와 선택 이유 |
+| --- | --- |
+| Flexbox (1차원) | Header의 로고·메뉴·버튼은 한 줄에서 남은 공간을 나눕니다. Hero 버튼, Skills 기술 태그, Projects 필터와 카드 메타 정보는 내용 길이에 맞춰 옆으로 배치하고 필요할 때 줄을 바꿉니다. |
+| Grid (2차원) | About의 사진·본문, Skills의 카드, Contact의 안내·폼은 열 기준을 맞춥니다. Projects는 `repeat(auto-fit, minmax(260px, 1fr))`로 가용 폭에 맞춰 행과 열을 만듭니다. |
+
+**CSS 변수 재사용 예시**
+
+* `.btn--primary`와 `.filter-btn.active`는 배경에 `var(--color-primary)`를 사용합니다. 다크 테마에서 이 변수만 바꾸면 두 버튼의 강조색이 함께 바뀝니다.
+* `.skill-card`와 `.project-card`는 안쪽 여백에 `var(--space-5)`, 기본 그림자에 `var(--shadow-card)`를 사용합니다. 두 카드의 간격과 깊이를 한곳에서 조정할 수 있습니다.
 
 ### 4-4. JavaScript 기초
 | 요구 사항 | 구현 |
@@ -150,32 +185,45 @@ portfolio-mission/
 | `click` / `submit` / `scroll` / `input` | 각각 메뉴·테마·필터·재시도 / 폼 제출 / 헤더·스크롤 탑 / 폼 실시간 검증 (+ `focusout`, `keydown`, `change`) |
 | `event.preventDefault()` | 내부 앵커 클릭(부드러운 스크롤), 폼 제출 |
 
-**querySelector → addEventListener 흐름**: ① `querySelector`로 DOM 요소를 찾아 변수에 담고 → ② `addEventListener('click', handler)`로 "이 요소에서 이 이벤트가 일어나면 이 함수를 실행" 하도록 등록 → ③ 핸들러는 이벤트 객체(`event.target`, `event.preventDefault()` 등)를 받아 상태를 바꾸고 → ④ render가 DOM을 갱신합니다. 프로젝트 카드·필터 버튼처럼 **다시 그려지는 요소**는 버튼마다 리스너를 붙이지 않고 부모(`#project-filters`, `#projects-status`)에 하나만 붙여 `event.target.closest('[data-filter]')`로 판별하는 **이벤트 위임**을 사용했습니다.
+**DOM 선택과 이벤트 위임**
+
+`querySelector`로 요소를 찾고 `addEventListener`로 핸들러를 등록합니다. 예를 들어 Projects에서 언어 버튼을 누르면 `event.target.closest('[data-filter]')`로 누른 버튼을 찾고, `filter`를 변경하면 `render`가 목록을 갱신합니다.
+
+필터와 재시도 버튼은 `innerHTML`을 갱신할 때마다 새로 만들어집니다. 계속 남아 있는 부모 `#project-filters`와 `#projects-status`에 클릭 리스너를 한 번씩 등록하면 새 버튼도 바로 동작합니다. 이렇게 이벤트를 위임하면 렌더링할 때마다 리스너를 다시 붙일 필요가 없고, 버튼 안의 개수 표시를 눌러도 같은 핸들러가 처리합니다.
 
 ### 4-5. 인터랙션
-| 기능 | 구현 | 기준값 |
+| 기능 | 동작 조건 | 화면 변화 |
 | --- | --- | --- |
-| a. 햄버거 메뉴 | 버튼 click → `menuOpen` 반전 → `#nav-menu`, `.hamburger`에 `classList.toggle('active', menuOpen)`. 다시 누르면 닫힘. 메뉴 링크 클릭·바깥 클릭·Esc·화면 확대 시에도 닫힘. `aria-expanded` 동기화, 열리면 ☰ → ✕ | — |
-| b. 부드러운 스크롤 | 모든 `a[href^="#"]` click → `preventDefault()` → `scrollIntoView({ behavior: 'smooth' })` + `history.pushState`로 주소 해시 유지. CSS `scroll-behavior: smooth` + `scroll-padding-top`으로 고정 헤더 가림 방지 | — |
-| c. 스크롤 탑 버튼 | `scrollY ≥ 300` 이면 `.visible` → 클릭 시 `scrollTo({ top: 0, behavior: 'smooth' })` | **300px** |
-| d. 내비 스타일 변경 | `scrollY ≥ 60` 이면 `.site-header.scrolled` → 투명 → 반투명 배경 + 그림자 + blur | **60px** |
-| e. 다크 모드 | 토글 click → `data-theme` 변경 → `localStorage('theme')` 저장 → 새로고침 후 복원 | — |
-| f. 스크롤 애니메이션 | `.reveal` 요소를 Intersection Observer로 관찰, 20% 보이면 `.is-visible` 추가 후 `unobserve` | **threshold 0.2** |
+| 햄버거 메뉴 | **768px 미만**에서 버튼 클릭 | `menuOpen`을 반전하고 `classList.toggle('active', menuOpen)`과 `aria-expanded`를 함께 갱신합니다. 다시 누르거나 링크·바깥 클릭, Esc, 768px 이상 전환 시 닫힙니다. |
+| 부드러운 스크롤 | 내부 앵커 클릭 | `preventDefault()` 후 `scrollIntoView`로 이동하고 `history.pushState`로 해시를 기록합니다. `scroll-padding-top`으로 고정 헤더 높이를 확보합니다. |
+| 스크롤 탑 버튼 | **300px 이상** 스크롤 | `.visible`을 적용해 버튼을 표시하고 누르면 맨 위로 이동합니다. |
+| 헤더 배경 | **60px 이상** 스크롤하거나 모바일 메뉴를 열었을 때 | `.site-header.scrolled`로 반투명 배경, 그림자와 흐림 효과를 적용합니다. |
+| 다크 모드 | 테마 버튼 클릭 | `localStorage`에 선택을 저장하고 `data-theme`을 바꿉니다. 새로고침해도 유지합니다. |
+| 스크롤 애니메이션 | Intersection Observer의 **threshold 0.2** | 요소가 화면에 들어오면 `.is-visible`을 추가하고 `unobserve`로 관찰을 종료합니다. |
 
 * scroll 이벤트는 `requestAnimationFrame`으로 프레임당 1번만 계산하고, 값이 실제로 바뀔 때만 `setState`해 불필요한 렌더링을 막았습니다.
-* 추가: 화면 중앙에 걸친 섹션에 맞춰 내비 링크를 강조(`.is-current`, `aria-current`).
+* **테마 적용 순서**는 저장한 선택을 우선하고, 저장값이 없으면 운영체제 설정을 따르는 방식입니다. 직접 토글하기 전에는 `prefers-color-scheme`의 변경도 실시간으로 반영합니다.
+* 화면 중앙에 걸친 섹션의 메뉴를 강조합니다. Social 링크로 문서 끝에 도착하면 푸터가 화면 중앙에 닿지 않아도 Social을 강조합니다.
+* 등장 애니메이션은 `translate`로, 카드 hover는 `transform`으로 분리해 등장 후에도 카드 이동과 그림자 전환을 유지합니다.
 * 접근성: `prefers-reduced-motion` 사용자는 부드러운 스크롤·fade·타이핑 애니메이션을 끕니다. JS가 꺼져 있으면 `.reveal` 요소가 숨겨지지 않도록 `html.js-reveal` 클래스가 있을 때만 숨김 스타일을 적용합니다.
 
-### 4-6. 폼 UX (`js/form.js`)
-| 요구 사항 | 구현 |
-| --- | --- |
-| 이름·이메일·메시지 폼 | `<form id="contact-form" novalidate>` (브라우저 기본 말풍선 대신 직접 만든 검증 UI 사용) |
-| 필수값 검증 | 빈 값(공백만 입력 포함) 제출 불가. 이름 2자 이상, 메시지 10자 이상 |
-| 이메일 형식 | `/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/` |
-| 에러 위치 | 각 입력칸 바로 아래 `.form__error` (빨간 테두리 + 문구, 통과 시 초록 테두리), `aria-invalid` 동기화 |
-| 제출 | `event.preventDefault()` → 실패 시 첫 오류 칸으로 포커스 이동 / 성공 시 "메시지가 전송되었습니다…" 표시 후 폼 초기화 |
+### 4-6. 폼 UX ([js/form.js](js/form.js))
 
-UX 규칙: 아직 손대지 않은 칸은 에러를 숨기고(`touched`), 칸을 한 번 벗어나거나 제출을 시도한 뒤부터는 `input` 이벤트마다 즉시 다시 검사합니다.
+세 항목 모두 필수이며 앞뒤 공백을 제외하고 검사합니다.
+
+| 필드 | 통과 조건 | 오류 예시 |
+| --- | --- | --- |
+| 이름 | 2자 이상 | 공백만 입력하거나 한 글자 입력 |
+| 이메일 | 브라우저의 `type="email"` 형식 검사와 추가 정규식을 모두 통과. 아이디에 빈 구간이 없고 마지막 도메인은 영문 2자 이상 | `abc`, `a@b..com`, `a..b@example.com` |
+| 메시지 | 10자 이상 | 9자 입력 시 현재 글자 수와 최소 길이 표시 |
+
+| 시점 | 화면 동작 |
+| --- | --- |
+| 처음 입력 | 입력란에서 처음 포커스가 벗어나기 전까지 오류를 숨깁니다. |
+| 필드를 벗어난 뒤 | `focusout`에서 `touched`를 표시하고 이후 `input`마다 재검사합니다. 각 칸 아래의 오류 안내와 `aria-invalid`가 함께 바뀝니다. |
+| 제출 | `event.preventDefault()`로 새로고침을 막고 전체를 검사합니다. 실패하면 첫 오류 칸으로 이동하고, 성공하면 결과를 표시하고 폼을 초기화합니다. |
+
+현재는 실제 전송이 없는 **데모 폼**입니다. 입력 전 안내와 성공 메시지에 이 점을 표시합니다.
 
 ### 4-7. ES6+ 문법 & 배열 메서드
 | 문법 | 사용 위치 |
@@ -193,9 +241,14 @@ UX 규칙: 아직 손대지 않은 칸은 에러를 숨기고(`touched`), 칸을
 ### 4-8. 비동기 처리 & API 연동 (`js/projects.js`)
 * 엔드포인트: `https://api.github.com/users/eunhye0323/repos?sort=updated&per_page=100`
 * `async/await` + `try/catch`, `response.ok`가 아니면 상태 코드를 담은 Error를 던져 catch에서 처리합니다.
-* 포크한 저장소는 제외하고 **직접 만든 저장소만** 최근 업데이트 순으로 카드 렌더링 (현재 19개).
+* GitHub에서 최근 업데이트 순으로 최대 100개를 받아 아래 순서로 처리합니다.
+
+1. **대상 선정** — `repos.filter(({ fork }) => !fork)`로 포크를 제외합니다.
+2. **데이터 가공** — `.map(toProject)`로 이름, 언어, 날짜 등 카드에 필요한 값을 정리합니다. 언어가 없으면 기타로 분류합니다.
+3. **화면 표시** — `filterProjects`로 선택한 언어만 남긴 뒤 `visible.map(cardTemplate).join('')`으로 HTML을 만들고 그리드를 갱신합니다. 필터를 바꿀 때는 저장해 둔 목록을 사용하므로 API를 다시 호출하지 않습니다.
+
 * 카드: 저장소 이름(링크), 설명, 언어(색상 점), ★ 스타, 포크 수, 최근 업데이트 날짜, homepage가 있으면 Demo 링크.
-* 외부 데이터는 `escapeHTML()`로 이스케이프한 뒤 `innerHTML`에 넣어 XSS를 막았습니다.
+* 저장소 이름과 설명은 `escapeHTML()`로 특수문자를 변환해 HTML 태그로 해석되지 않도록 합니다.
 
 | 상태 | UI |
 | --- | --- |
@@ -204,11 +257,14 @@ UX 규칙: 아직 손대지 않은 칸은 에러를 숨기고(`touched`), 칸을
 | error | "프로젝트를 불러올 수 없습니다." + 원인 설명 + **다시 시도** 버튼 |
 | empty | "표시할 프로젝트가 없습니다." (데이터 0개, 또는 필터 결과 0개) |
 
-**레이트 리밋**: 인증 없는 요청은 시간당 60회입니다. 403/429 응답이면서 `x-ratelimit-remaining: 0`이면 "요청 한도를 초과했습니다. HH:MM 이후 다시 시도해 주세요."를 `x-ratelimit-reset` 시각과 함께 보여 줍니다. 그 밖의 403·5xx는 HTTP 코드, 네트워크 오류는 연결 확인 안내를 보여 줍니다.
+빈 상태는 요청이 성공했지만 표시할 항목이 없는 경우입니다. 오류가 발생했을 때만 **다시 시도** 버튼을 표시합니다.
+
+* **네트워크 오류**가 발생하면 연결 상태를 확인하도록 안내합니다.
+* **HTTP 오류**는 응답 코드(예를 들어 500)를 표시합니다. 403 또는 429이고 `x-ratelimit-remaining: 0`이면 요청 한도 초과를 알리고, `x-ratelimit-reset` 값이 있으면 재시도 가능 시각도 보여 줍니다.
 
 ### 4-9. 상태 관리 패턴 — "이벤트 → 상태 → 렌더링"
 
-모든 기능은 `js/state.js`의 작은 헬퍼 하나로 같은 패턴을 따릅니다.
+테마, 내비게이션, 프로젝트, 폼은 [js/state.js](js/state.js)의 `createState`로 모듈별 상태를 관리합니다.
 
 ```js
 const createState = (initialState, render) => {
@@ -224,15 +280,15 @@ const createState = (initialState, render) => {
 };
 ```
 
-이벤트 핸들러는 **DOM을 직접 건드리지 않고 `setState`만 호출**하고, DOM 변경은 각 모듈의 `render(state)` 한 곳에서만 일어납니다. React의 `useState` + 리렌더링을 손으로 구현한 셈입니다.
+**`setState`를 호출할 때마다 변경분을 합친 뒤 반드시 `render(state)`를 실행합니다.** 초기화할 때도 한 번 그립니다. 버튼 클릭과 API 응답처럼 서로 다른 경로에서 상태가 바뀌어도 같은 렌더링 규칙을 거치므로 현재 상태로 화면을 예측할 수 있습니다. 예를 들어 첫 요청과 재시도 모두 `status`가 `loading`이면 같은 스피너를 표시합니다.
 
-| # | 이벤트 | 상태 변경 | 렌더링 결과 |
+| 모듈 | 이벤트 | 상태 키 | 화면 변화 |
 | --- | --- | --- | --- |
-| 1 | 테마 버튼 click (또는 OS 테마 변경) | `theme: 'light' ↔ 'dark'` | `<html data-theme>` 교체 → CSS 변수 전체 교체, 아이콘·`aria-label` 변경 |
-| 2 | 페이지 로드 / 다시 시도 click | `status: loading → success \| empty \| error` | 스피너 / 카드 목록 / 빈 상태 / 에러+재시도 |
-| 3 | 폼 input · focusout · submit | `values`, `errors`, `touched`, `status` | 필드별 에러 문구 표시/숨김, 테두리 색, 버튼 "보내는 중...", 결과 메시지 |
-| 4 | 필터 버튼 click | `filter: 'All' \| 'Python' \| …` | `filter()`로 걸러진 카드 목록, 활성 버튼 |
-| 5 | 햄버거 click / scroll | `menuOpen`, `scrolled`, `showTop`, `currentId` | 메뉴 열림, 헤더 배경, 스크롤 탑 버튼, 현재 메뉴 강조 |
+| `theme.js` | 토글 클릭, 시스템 설정 변경 | `theme`, `userChosen` | 테마 색상과 버튼 아이콘·접근성 이름 갱신 |
+| `projects.js` | 첫 요청, 재시도, 응답 수신 | `status`, `projects`, `error` | 로딩·목록·빈 상태·오류 안내 전환 |
+| `projects.js` | 언어 버튼 클릭 | `filter` | 선택 버튼과 카드 목록 갱신 |
+| `form.js` | 입력, 포커스 이동, 제출 | `values`, `errors`, `touched`, `status` | 필드별 오류·버튼·결과 메시지 갱신 |
+| `nav.js` | 메뉴 클릭, 스크롤, 섹션 진입 | `menuOpen`, `scrolled`, `showTop`, `currentId`, `atFooter` | 메뉴, 헤더 배경, 상단 이동 버튼, 현재 링크 갱신 |
 
 ---
 
@@ -240,7 +296,7 @@ const createState = (initialState, render) => {
 
 | 보너스 | 상태 | 구현 |
 | --- | --- | --- |
-| 1. 프로젝트 언어별 필터 | ✅ | 응답 데이터에서 언어 목록과 개수를 계산해 버튼 생성(`전체 19`, `C# 7`, …), `array.filter()`로 목록 갱신 |
+| 1. 프로젝트 언어별 필터 | ✅ | 응답 데이터에서 언어 목록과 개수를 계산해 버튼 생성, `array.filter()`로 목록 갱신 |
 | 2. 타이핑 효과 | ✅ | Hero에서 "3D Gaussian Splatting → Diffusion Models → …"를 한 글자씩 쓰고 지움 (`setTimeout` 루프). 스크린리더에는 전체 문구를 숨김 텍스트로 제공 |
 | 3. 폼 실제 전송 | ⚠️ 코드만 준비 | `js/form.js`의 `FORM_ENDPOINT`에 Formspree 주소를 넣으면 `fetch POST`로 실제 전송됩니다. 현재는 계정이 없어 비워 두었고, 비어 있으면 0.8초 뒤 성공으로 처리(시뮬레이션)합니다 |
 | 4. 시스템 다크 모드 감지 | ✅ | 저장된 설정이 없으면 `matchMedia('(prefers-color-scheme: dark)')`를 따르고, OS 설정이 바뀌면 실시간 반영. 사용자가 직접 고르면 그 선택이 우선 |
@@ -255,18 +311,20 @@ const createState = (initialState, render) => {
 
 ## 7. 검증 결과
 
-Chromium(Playwright, 헤드리스)으로 실제 페이지를 띄워 자동 점검했고 **45개 항목 모두 통과**했습니다. (테스트 스크립트는 사이트에 포함하지 않았습니다.)
+2026년 12월 20일에 Playwright와 Chromium 161로 로컬 수정본을 검증했습니다. 공개 GitHub API에서 받은 응답을 재사용하고 실패·지연·빈 목록은 모의 응답으로 확인했습니다.
 
-* **API**: 실제 GitHub API 응답으로 카드 19개 렌더링, 로딩 메시지 제거 확인
-* **반응형**: 데스크톱(1440) 메뉴 표시·햄버거 숨김 / 태블릿(820) 메뉴 가로 배치 / 모바일(390) 햄버거 표시·메뉴 숨김, 모바일·태블릿 가로 스크롤 없음
-* **햄버거**: 클릭 시 `.active` + `aria-expanded=true`, 다시 클릭 시 닫힘, 링크 클릭 시 닫히고 해당 섹션으로 이동
-* **스크롤**: 100px에서 헤더 `.scrolled`·스크롤 탑 숨김, 400px에서 스크롤 탑 표시, 클릭 시 `scrollY = 0`, 내비 클릭 시 섹션 이동 + URL 해시 + 현재 메뉴 강조
-* **다크 모드**: 토글 → `data-theme="dark"`, 배경색 변경, `localStorage` 저장, **새로고침 후 유지**, 저장값 없을 때 시스템 다크 감지
-* **필터**: Python 필터 시 Python 카드만(2/2), 전체 복원
-* **폼**: 빈 제출 시 에러 3개 + 첫 칸 포커스, 이메일 형식 오류, 메시지 길이 오류, 입력 시 에러 해제, 올바른 값 제출 시 성공 메시지 + 초기화
-* **상태 UI**: `?demo=loading/empty/error` 각각 표시, 에러에서 "다시 시도" → 실제 데이터로 복구, **403 레이트 리밋 응답**(가짜 응답 주입) 시 에러 UI + 재시도 시각
-* 정적 검사: `var`, `onclick`, `style="` 0건, `label for` ↔ `id` 3쌍 일치
-* 콘솔 오류: 의도적으로 만든 에러 상태 테스트의 로그 외에는 없음
+| 확인 항목 | 검증 결과 |
+| --- | --- |
+| 반응형 | 320, 360, 375, 390, 430, 767, 768, 820, 1023, 1024, 1280, 1440px에서 문서 너비와 화면 너비가 일치했습니다. 767px까지 햄버거가 보이고 768px부터 가로 메뉴로 바뀌었습니다. |
+| 메뉴와 이동 | 햄버거를 누르면 메뉴가 열리고 다시 누르거나 링크를 선택하면 닫혔습니다. 로고와 메뉴로 6개 영역에 도착했고 667×320px 가로 화면에서도 Social로 이동했습니다. |
+| 스크롤 | 59→60px에서 헤더 배경이 바뀌고 299→300px에서 상단 이동 버튼이 나타났습니다. 버튼을 누르면 0px로 돌아갔습니다. |
+| 카드 효과 | 등장 후 마우스를 올리면 스킬 카드는 4px, 프로젝트 카드는 6px 올라가고 그림자가 바뀌었습니다. 동작 줄이기 설정에서는 등장 애니메이션이 꺼졌습니다. |
+| 테마 | 저장값이 없을 때 시스템 변경을 반영하고, 직접 다크 모드를 선택하면 새로고침 후에도 선택이 유지됐습니다. |
+| 프로젝트 | 검증에 사용한 응답에서 포크를 제외한 카드 20개가 나타났고 Python 선택 시 2개, 전체 선택 시 20개로 돌아왔습니다. 실제 개수는 저장소에 따라 달라집니다. |
+| 상태 UI | 로딩·빈 목록·네트워크 실패·HTTP 500·403 한도 초과를 구분했습니다. 403에서 재시도 가능 시각이 표시됐고 다시 시도하면 목록이 복구됐습니다. |
+| 폼 | 빈 제출 시 오류 3개와 첫 필드 포커스를 확인했습니다. `a@b..com`과 10자 미만 메시지는 오류가 표시됐고, 올바른 입력으로 수정하면 성공 안내와 폼 초기화를 확인했습니다. |
+
+**직접 확인하는 방법** — 프로젝트 루트에서 Live Server를 실행한 뒤 개발자 도구로 화면 너비를 바꿔 봅니다. 콘솔에서 `document.documentElement.scrollWidth === window.innerWidth`가 참인지 확인합니다. 주소 뒤에 `?demo=loading`, `?demo=empty`, `?demo=error`를 각각 붙이면 요청 없이 세 상태를 재현할 수 있습니다. 오류 화면에서 다시 시도를 누르면 실제 API를 호출합니다.
 
 ---
 

@@ -13,7 +13,8 @@
   // 보너스 3: Formspree 엔드포인트(예: 'https://formspree.io/f/abcdwxyz')를 넣으면 실제로 전송된다.
   // 비워 두면 네트워크 전송 없이 0.8초 뒤 성공으로 처리(시뮬레이션)한다.
   const FORM_ENDPOINT = '';
-  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // 브라우저의 email 검사에 더해 아이디의 빈 구간과 도메인 끝부분을 검사한다.
+  const EMAIL_PATTERN = /^[^\s@.]+(?:\.[^\s@.]+)*@[^\s@]+\.[a-z]{2,}$/i;
   const MIN_NAME = 2;
   const MIN_MESSAGE = 10;
 
@@ -21,6 +22,11 @@
   const submitBtn = form.querySelector('.form__submit');
   const resultEl = document.querySelector('#form-result');
   const FIELD_NAMES = ['name', 'email', 'message'];
+
+  if (!FORM_ENDPOINT) {
+    document.querySelector('#contact-note').textContent =
+      '입력 검증을 체험하는 데모 폼입니다. 작성한 내용은 실제로 전송되지 않습니다.';
+  }
 
   // 필드별 검증 규칙: 통과하면 '', 실패하면 에러 메시지
   const validators = {
@@ -33,7 +39,9 @@
     email: (value) => {
       const text = value.trim();
       if (!text) return '이메일을 입력해 주세요.';
-      if (!EMAIL_PATTERN.test(text)) return '올바른 이메일 형식이 아닙니다. (예: you@example.com)';
+      if (form.elements.email.validity.typeMismatch || !EMAIL_PATTERN.test(text)) {
+        return '올바른 이메일 형식이 아닙니다. (예: you@example.com)';
+      }
       return '';
     },
     message: (value) => {
@@ -53,7 +61,9 @@
   const untouched = () => Object.fromEntries(FIELD_NAMES.map((name) => [name, false]));
 
   const RESULT_MESSAGES = {
-    success: '메시지가 전송되었습니다. 감사합니다! 빠르게 답장 드릴게요.',
+    success: FORM_ENDPOINT
+      ? '메시지가 전송되었습니다. 감사합니다!'
+      : '입력 검증에 성공했습니다. 데모이므로 메시지는 전송되지 않았습니다.',
     error: '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.',
     invalid: '입력 내용을 다시 확인해 주세요.',
   };
@@ -76,7 +86,9 @@
 
     const submitting = status === 'submitting';
     submitBtn.disabled = submitting;
-    submitBtn.textContent = submitting ? '보내는 중...' : '보내기';
+    submitBtn.textContent = FORM_ENDPOINT
+      ? (submitting ? '보내는 중...' : '보내기')
+      : (submitting ? '확인 중...' : '입력 확인');
 
     resultEl.textContent = RESULT_MESSAGES[status] ?? '';
     resultEl.classList.toggle('is-success', status === 'success');

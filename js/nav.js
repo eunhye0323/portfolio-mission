@@ -18,7 +18,7 @@
   const navLinks = document.querySelectorAll('.nav__link');
   const scrollTopBtn = document.querySelector('#scroll-top');
 
-  const render = ({ menuOpen, scrolled, showTop, currentId }) => {
+  const render = ({ menuOpen, scrolled, showTop, currentId, atFooter }) => {
     // a. 햄버거 메뉴: 같은 클래스('active')를 상태에 맞춰 토글
     menu.classList.toggle('active', menuOpen);
     hamburger.classList.toggle('active', menuOpen);
@@ -32,8 +32,9 @@
     scrollTopBtn.classList.toggle('visible', showTop);
 
     // 현재 보고 있는 섹션의 메뉴 강조
+    const activeHash = atFooter ? '#footer' : `#${currentId}`;
     navLinks.forEach((link) => {
-      const isCurrent = link.hash === `#${currentId}`;
+      const isCurrent = link.hash === activeHash;
       link.classList.toggle('is-current', isCurrent);
       if (isCurrent) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
@@ -41,7 +42,7 @@
   };
 
   const navState = createState(
-    { menuOpen: false, scrolled: false, showTop: false, currentId: '' },
+    { menuOpen: false, scrolled: false, showTop: false, currentId: '', atFooter: false },
     render,
   );
 
@@ -74,6 +75,7 @@
       event.preventDefault(); // 기본 "즉시 점프" 동작을 막고
       target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       history.pushState(null, '', hash); // 주소창 해시는 유지 (뒤로 가기 지원)
+      syncScroll(); // Contact와 Social의 도착 위치가 같아도 메뉴 강조 갱신
       closeMenu();
     });
   });
@@ -86,10 +88,17 @@
   // ---- c/d. scroll 이벤트: requestAnimationFrame으로 프레임당 1번만 계산 ----
   const syncScroll = () => {
     const y = window.scrollY;
-    const next = { scrolled: y >= NAV_SCROLL_THRESHOLD, showTop: y >= TOP_BTN_THRESHOLD };
-    const { scrolled, showTop } = navState.getState();
+    // 짧은 푸터는 화면 중앙에 닿지 않아도 Social 링크로 도착하면 강조한다.
+    const next = {
+      scrolled: y >= NAV_SCROLL_THRESHOLD,
+      showTop: y >= TOP_BTN_THRESHOLD,
+      atFooter: location.hash === '#footer' && y + innerHeight >= document.documentElement.scrollHeight - 1,
+    };
+    const { scrolled, showTop, atFooter } = navState.getState();
     // 값이 실제로 바뀔 때만 setState → 불필요한 렌더링 방지
-    if (next.scrolled !== scrolled || next.showTop !== showTop) navState.setState(next);
+    if (next.scrolled !== scrolled || next.showTop !== showTop || next.atFooter !== atFooter) {
+      navState.setState(next);
+    }
   };
 
   let ticking = false;
@@ -105,6 +114,8 @@
     },
     { passive: true },
   );
+  window.addEventListener('hashchange', syncScroll);
+  window.addEventListener('resize', syncScroll);
   syncScroll(); // 새로고침으로 중간 위치에서 시작한 경우
 
   // ---- 현재 섹션 강조: 화면 세로 중앙선에 걸친 섹션을 current로 ----
