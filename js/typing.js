@@ -35,6 +35,6 @@
     setTimeout(tick, delay);
   };
 
-  target.textContent = '';
+  target.classList.add('is-typing');
   tick();
 })();

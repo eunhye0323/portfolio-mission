@@ -433,18 +433,24 @@ textarea {
 }
 
 .hero__typing {
-  min-height: 1.7em;
   margin: var(--space-4) 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-lg);
+  font-size: clamp(0.875rem, 4vw, var(--fs-lg));
+  letter-spacing: -0.02em;
   color: var(--color-text-muted);
 }
 
 .hero__typing-text {
+  display: inline-block;
+  font-family: var(--font-mono);
+  letter-spacing: normal;
+  /* 가장 긴 연구 분야와 커서가 들어갈 폭을 확보해 타이핑 중 줄바꿈을 방지한다. */
+  width: min(100%, 22ch);
+  vertical-align: top;
   color: var(--color-text);
 }
 
-.hero__caret {
+.hero__typing-text.is-typing::after {
+  content: "";
   display: inline-block;
   width: 2px;
   height: 1.1em;
