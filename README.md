@@ -77,6 +77,7 @@ portfolio-mission/
 
 ---
 
+<!--
 ## 3. 진행 과정 (원본 저장소 복사 → 단계별 구현)
 
 기존 개인 사이트 저장소 `eunhye0323.github.io`(Jekyll *Mediumish* 테마 + Astro/Tailwind 설정 + jQuery)를 새 폴더로 복사한 뒤,
@@ -100,10 +101,11 @@ portfolio-mission/
 | 10 | — | 모바일 퍼스트 설계 근거 정리, 작은 화면과 카드 효과 개선, Social 연결, 이메일 검증 보완 |
 
 ---
+-->
 
-## 4. 기능 요구 사항 충족 내역
+## 3. 기능 요구 사항 충족 내용
 
-### 4-1. 프로젝트 기본 구성
+### 3-1. 프로젝트 기본 구성
 | 요구 사항 | 구현 |
 | --- | --- |
 | [index.html](index.html) | 콘텐츠의 읽기 순서와 의미를 정하고, 프로젝트 목록과 오류 문구가 들어갈 자리를 마련합니다. |
@@ -113,13 +115,13 @@ portfolio-mission/
 | 외부 스타일시트·JS 연결 | `<link rel="stylesheet" href="css/style.css?v=hero-spacing">`, `<script src="js/*.js" defer>` |
 | VS Code + Live Server | `.vscode/extensions.json`(Live Server 권장), `.vscode/settings.json`(포트 5500) |
 
-### 4-2. HTML 구조 (시맨틱 마크업)
+### 3-2. HTML 구조 (시맨틱 마크업)
 | 요구 사항 | 구현 |
 | --- | --- |
 | 시맨틱 태그 | `<header>` › `<nav>` / `<main>` › `<section>` ×5 / `<article>` (스킬 카드, 프로젝트 카드) / `<footer>` 외에 `<figure>`, `<dl>`, `<ol>`, `<time>` 사용 |
 | 6개 섹션 | `#hero`(인사말 + CTA 2개), `#about`(소개 + 프로필 이미지 + 학력), `#skills`, `#projects`(API 카드), `#contact`(폼), `#footer`(저작권 + GitHub/LinkedIn) |
 | 앵커 내비게이션 | 로고 → `#hero`, About · Skills · Projects · Contact → 각 본문 섹션, Social → `#footer` |
-| 의미 있는 `alt` | 프로필: "정장 차림으로 정면을 바라보며 미소 짓는 최은혜의 프로필 사진". 로고 옆에 이름 텍스트가 이미 있으므로 로고 이미지는 장식용 `alt=""` 처리 |
+| `alt` | 프로필 이미지에 대한 `alt=""` 처리 |
 | `<label for>` ↔ `id` | `name` / `email` / `message` 3쌍 모두 일치, 에러 문구는 `aria-describedby`로 연결 |
 
 **시맨틱 태그를 선택한 이유**
@@ -133,7 +135,7 @@ portfolio-mission/
 
 제목은 이름(`h1`), 섹션(`h2`), 세부 주제와 항목(`h3`·`h4`) 순으로 구성했습니다.
 
-### 4-3. CSS 스타일링
+### 3-3. CSS 스타일링
 | 요구 사항 | 구현 (`css/style.css`) |
 | --- | --- |
 | 외부 스타일시트 | `css/style.css` 하나 |
@@ -172,7 +174,7 @@ portfolio-mission/
 * `.btn--primary`와 `.filter-btn.active`는 배경에 `var(--color-primary)`를 사용합니다. 다크 테마에서 이 변수만 바꾸면 두 버튼의 강조색이 함께 바뀝니다.
 * `.skill-card`와 `.project-card`는 안쪽 여백에 `var(--space-5)`, 기본 그림자에 `var(--shadow-card)`를 사용합니다. 두 카드의 간격과 깊이를 한곳에서 조정할 수 있습니다.
 
-### 4-4. JavaScript 기초
+### 3-4. JavaScript 기초
 | 요구 사항 | 구현 |
 | --- | --- |
 | `defer` | 7개 스크립트 모두 `<script … defer>` (파싱을 막지 않고, 작성 순서대로 실행 → `state.js`의 헬퍼를 다른 파일이 사용) |
@@ -191,7 +193,7 @@ portfolio-mission/
 
 필터와 재시도 버튼은 `innerHTML`을 갱신할 때마다 새로 만들어집니다. 계속 남아 있는 부모 `#project-filters`와 `#projects-status`에 클릭 리스너를 한 번씩 등록하면 새 버튼도 바로 동작합니다. 이렇게 이벤트를 위임하면 렌더링할 때마다 리스너를 다시 붙일 필요가 없고, 버튼 안의 개수 표시를 눌러도 같은 핸들러가 처리합니다.
 
-### 4-5. 인터랙션
+### 3-5. 인터랙션
 | 기능 | 동작 조건 | 화면 변화 |
 | --- | --- | --- |
 | 햄버거 메뉴 | **768px 미만**에서 버튼 클릭 | `menuOpen`을 반전하고 `classList.toggle('active', menuOpen)`과 `aria-expanded`를 함께 갱신합니다. 다시 누르거나 링크·바깥 클릭, Esc, 768px 이상 전환 시 닫힙니다. |
@@ -207,7 +209,7 @@ portfolio-mission/
 * 등장 애니메이션은 `translate`로, 카드 hover는 `transform`으로 분리해 등장 후에도 카드 이동과 그림자 전환을 유지합니다.
 * 접근성: `prefers-reduced-motion` 사용자는 부드러운 스크롤·fade·타이핑 애니메이션을 끕니다. JS가 꺼져 있으면 `.reveal` 요소가 숨겨지지 않도록 `html.js-reveal` 클래스가 있을 때만 숨김 스타일을 적용합니다.
 
-### 4-6. 폼 UX ([js/form.js](js/form.js))
+### 3-6. 폼 UX ([js/form.js](js/form.js))
 
 세 항목 모두 필수이며 앞뒤 공백을 제외하고 검사합니다.
 
@@ -227,7 +229,7 @@ portfolio-mission/
 
 HTTP 요청이 성공하고 응답에 `ok: true`가 있을 때만 접수를 알리고 폼을 비웁니다. 요청 제한(429), 서버 오류, 연결 끊김, 15초 시간 초과 시에는 입력을 보존합니다. 접수 여부가 불확실하면 중복 전송을 피하기 위해 자동으로 재시도하지 않습니다.
 
-### 4-7. ES6+ 문법 & 배열 메서드
+### 3-7. ES6+ 문법 & 배열 메서드
 | 문법 | 사용 위치 |
 | --- | --- |
 | 화살표 함수 | 모든 핸들러·헬퍼 (`const render = ({ theme }) => { … }`) |
@@ -240,7 +242,7 @@ HTTP 요청이 성공하고 응답에 `ok: true`가 있을 때만 접수를 알�
 
 **왜 필요한가**: 화살표 함수는 짧은 콜백(`map`, 이벤트 핸들러)을 간결하게 만들고, 구조분해는 API 응답처럼 큰 객체에서 필요한 값만 이름을 붙여 꺼내게 해 줍니다. `map`/`filter`는 원본 배열을 바꾸지 않고 **새 배열을 반환**하므로 "데이터 → 화면" 변환을 단계별로(포크 제외 → 언어 필터 → HTML 변환) 안전하게 연결할 수 있습니다. 이는 React에서 `list.map(item => <Card …/>)`로 렌더링하는 방식과 같습니다.
 
-### 4-8. 비동기 처리 & API 연동 (`js/projects.js`)
+### 3-8. 비동기 처리 & API 연동 (`js/projects.js`)
 * 엔드포인트: `https://api.github.com/users/eunhye0323/repos?sort=updated&per_page=100`
 * `async/await` + `try/catch`, `response.ok`가 아니면 상태 코드를 담은 Error를 던져 catch에서 처리합니다.
 * GitHub에서 최근 업데이트 순으로 최대 100개를 받아 아래 순서로 처리합니다.
@@ -264,7 +266,7 @@ HTTP 요청이 성공하고 응답에 `ok: true`가 있을 때만 접수를 알�
 * **네트워크 오류**가 발생하면 연결 상태를 확인하도록 안내합니다.
 * **HTTP 오류**는 응답 코드(예를 들어 500)를 표시합니다. 403 또는 429이고 `x-ratelimit-remaining: 0`이면 요청 한도 초과를 알리고, `x-ratelimit-reset` 값이 있으면 재시도 가능 시각도 보여 줍니다.
 
-### 4-9. 상태 관리 패턴 — "이벤트 → 상태 → 렌더링"
+### 3-9. 상태 관리 패턴 — "이벤트 → 상태 → 렌더링"
 
 테마, 내비게이션, 프로젝트, 폼은 [js/state.js](js/state.js)의 `createState`로 모듈별 상태를 관리합니다.
 
@@ -294,7 +296,7 @@ const createState = (initialState, render) => {
 
 ---
 
-## 5. 보너스 과제
+## 4. 보너스 과제
 
 | 보너스 | 상태 | 구현 |
 | --- | --- | --- |
@@ -305,13 +307,13 @@ const createState = (initialState, render) => {
 
 ---
 
-## 6. 과제 목표 정리 — fetch/async/await와 상태 UI
+## 5. 과제 목표 정리 — fetch/async/await와 상태 UI
 
 `loadProjects()`는 ① 먼저 `setState({ status: 'loading' })`로 스피너를 그리고 → ② `await fetch(…)`로 응답을 기다리는 동안에도 페이지의 다른 기능(스크롤, 테마 등)은 계속 동작하며 → ③ 성공하면 `await response.json()` → `filter` → `map`으로 가공해 `success`(0개면 `empty`), ④ 네트워크 오류나 `!response.ok`로 던진 에러는 `catch`에서 `error` 상태로 바꿉니다. "다시 시도" 버튼은 같은 `loadProjects()`를 다시 호출하므로 로딩 → 결과 흐름이 그대로 반복됩니다. 즉 **비동기 작업의 진행 단계를 하나의 `status` 값으로 표현하고, 화면은 그 값만 보고 그린다**는 것이 핵심입니다.
 
 ---
 
-## 7. 검증 결과
+## 6. 검증 결과
 
 2026년 12월 20일에 Playwright와 Chromium 161로 로컬 수정본을 검증했고, 12월 21일에 Contact 폼을 추가로 확인했습니다. 공개 GitHub API에서 받은 응답을 재사용하고 실패·지연·빈 목록은 모의 응답으로 확인했습니다.
 
@@ -330,7 +332,7 @@ const createState = (initialState, render) => {
 
 ---
 
-## 8. 알려진 한계 / 개선 아이디어
+## 7. 알려진 한계 / 개선 아이디어
 
 * 테마 스크립트도 `defer`로 연결했기 때문에, 저장된 테마가 다크인 경우 아주 느린 환경에서는 첫 페인트 순간 라이트 화면이 잠깐 보일 수 있습니다. (`<head>`의 동기 스크립트로 해결 가능하지만 "defer 연결" 요구를 우선했습니다.)
 * GitHub API 응답을 캐싱하지 않으므로 짧은 시간에 60번 넘게 새로고침하면 레이트 리밋 에러 화면이 나옵니다. `sessionStorage` 캐시를 두면 줄일 수 있습니다.
