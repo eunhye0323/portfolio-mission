@@ -405,10 +405,6 @@ textarea {
 
 /* ---------- 6. Hero ---------- */
 .hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
   padding-top: var(--header-height);
   background:
     radial-gradient(circle at 15% 20%, var(--color-primary-soft), transparent 45%),
@@ -418,13 +414,7 @@ textarea {
 }
 
 .hero__inner {
-  padding-block: var(--space-7);
-}
-
-.hero__eyebrow {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-mono);
-  color: var(--color-primary);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 5rem);
 }
 
 .hero__title {

@@ -110,7 +110,7 @@ portfolio-mission/
 | [css/style.css](css/style.css) | 레이아웃, 테마, 화면 너비와 상태에 따른 표시 방식을 정의합니다. |
 | [js/](js/) | 사용자 입력과 API 응답을 받아 상태를 바꾸고 DOM을 갱신합니다. 파일별 역할은 2절에 정리했습니다. |
 | [images/](images/) | 프로필 사진과 로고를 보관합니다. |
-| 외부 스타일시트·JS 연결 | `<link rel="stylesheet" href="css/style.css?v=cards-3">`, `<script src="js/*.js" defer>` |
+| 외부 스타일시트·JS 연결 | `<link rel="stylesheet" href="css/style.css?v=hero-spacing">`, `<script src="js/*.js" defer>` |
 | VS Code + Live Server | `.vscode/extensions.json`(Live Server 권장), `.vscode/settings.json`(포트 5500) |
 
 ### 4-2. HTML 구조 (시맨틱 마크업)
