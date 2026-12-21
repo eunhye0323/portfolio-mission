@@ -110,7 +110,7 @@ portfolio-mission/
 | [css/style.css](css/style.css) | 레이아웃, 테마, 화면 너비와 상태에 따른 표시 방식을 정의합니다. |
 | [js/](js/) | 사용자 입력과 API 응답을 받아 상태를 바꾸고 DOM을 갱신합니다. 파일별 역할은 2절에 정리했습니다. |
 | [images/](images/) | 프로필 사진과 로고를 보관합니다. |
-| 외부 스타일시트·JS 연결 | `<link rel="stylesheet" href="css/style.css">`, `<script src="js/*.js" defer>` |
+| 외부 스타일시트·JS 연결 | `<link rel="stylesheet" href="css/style.css?v=cards-3">`, `<script src="js/*.js" defer>` |
 | VS Code + Live Server | `.vscode/extensions.json`(Live Server 권장), `.vscode/settings.json`(포트 5500) |
 
 ### 4-2. HTML 구조 (시맨틱 마크업)
@@ -140,7 +140,7 @@ portfolio-mission/
 | `:root` 변수 | 색상(`--color-*`), 폰트(`--font-*`, `--fs-*`), 간격(`--space-1`~`--space-8`), 반경·헤더 높이 |
 | 다크 모드 변수 | `[data-theme="dark"] { --color-bg: … }` 로 같은 변수 이름을 덮어씀 → 컴포넌트 CSS는 수정 없음 |
 | 내비게이션 Flexbox | `.nav { display:flex; justify-content:space-between }` — 로고 왼쪽, 메뉴·버튼 오른쪽 |
-| Projects Grid | `.projects-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) }` |
+| Skills와 Projects의 공통 Grid | `.skills, .projects-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) }` |
 | 모바일 퍼스트 | 기본 스타일이 모바일, `@media (min-width: 768px)` 태블릿, `@media (min-width: 1024px)` 데스크톱 |
 | 모바일 햄버거 | 768px 미만: `.nav__menu` 숨김(드롭다운) + 햄버거 버튼 표시 / 768px 이상: 메뉴 가로 배치, 햄버거 `display:none` |
 | hover + transition | `.btn`, `.icon-btn`, `.skill-card`, `.project-card`, `.filter-btn`, 링크 |
@@ -148,15 +148,15 @@ portfolio-mission/
 
 #### 모바일 퍼스트를 선택한 이유와 초기 렌더링 성능
 
-**모바일에서는 첫 화면에 필요한 CSS 규칙을 단순하게 유지해 초기 CSS 적용과 레이아웃 계산 부담을 줄이고자 했습니다.** 예를 들어 Skills는 기본 한 열로 표시합니다. 좁은 화면에서는 데스크톱용 3열을 지정했다가 다시 1열로 덮어쓸 필요가 없습니다. 넓은 화면에 필요한 규칙만 `min-width` 미디어 쿼리로 단계적으로 추가합니다.
+**모바일에서는 첫 화면에 필요한 CSS 규칙을 단순하게 유지해 초기 CSS 적용과 레이아웃 계산 부담을 줄이고자 했습니다.** 예를 들어 Skills와 Projects는 좁은 화면에서 한 열로 시작해 카드가 들어갈 공간이 생기면 자동으로 열을 늘립니다. 넓은 화면에 필요한 규칙만 `min-width` 미디어 쿼리로 단계적으로 추가합니다.
 
 모든 화면에서 같은 `style.css`를 다운로드하고 파싱합니다. 미디어 쿼리는 현재 화면에 **적용되는 규칙**을 결정합니다. 실제 전송량이나 렌더링 시간을 측정해 개선 폭을 산출하지는 않았습니다.
 
 | 화면 너비 | 배치와 기준 |
 | --- | --- |
-| 768px 미만 | 본문 폭과 터치 공간을 확보하기 위해 메뉴를 햄버거로 접고 About·Skills·Contact를 한 열로 쌓습니다. |
-| 768~1023px | 가로 메뉴를 표시하고 학력 카드를 사진 옆 소개문 너비에 맞춥니다. Skills 카드 세 개가 한 행의 폭을 균등하게 나눕니다. |
-| 1024px 이상 | Skills는 `auto-fit`으로 빈 열 없이 세 열을 유지하고, Contact의 안내와 폼을 나란히 배치합니다. |
+| 768px 미만 | 본문 폭과 터치 공간을 확보하기 위해 메뉴를 햄버거로 접고 About·Contact를 한 열로 쌓습니다. |
+| 768~1023px | 가로 메뉴를 표시하고 학력 카드를 사진 옆 소개문 너비에 맞춥니다. 카드 세 개를 한 줄에 넣기 어려운 두 열 화면에서는 마지막 Skills 카드가 둘째 줄 전체를 채웁니다. |
+| 1024px 이상 | Skills와 Projects는 같은 너비와 간격으로 세 열을 구성하고, Contact의 안내와 폼을 나란히 배치합니다. |
 
 화면이 좁아지면 해당 `min-width` 조건이 해제되어 기본 배치로 돌아갑니다. 긴 학과명과 공백 없는 저장소 설명은 `.facts dd`와 `.project-card__desc`에 `overflow-wrap: anywhere`를 적용해 카드 안에서 줄바꿈합니다.
 
@@ -165,7 +165,7 @@ portfolio-mission/
 | 배치 방식 | 적용 위치와 선택 이유 |
 | --- | --- |
 | Flexbox (1차원) | Header의 로고·메뉴·버튼은 한 줄에서 남은 공간을 나눕니다. Hero 버튼, Skills 기술 태그, Projects 필터와 카드 메타 정보는 내용 길이에 맞춰 옆으로 배치하고 필요할 때 줄을 바꿉니다. |
-| Grid (2차원) | About의 사진·본문, Skills의 카드, Contact의 안내·폼은 열 기준을 맞춥니다. Projects는 `repeat(auto-fit, minmax(260px, 1fr))`로 가용 폭에 맞춰 행과 열을 만듭니다. |
+| Grid (2차원) | About의 사진·본문, Skills의 카드, Contact의 안내·폼은 열 기준을 맞춥니다. Skills와 Projects는 `repeat(auto-fit, minmax(260px, 1fr))`와 동일한 간격(`--space-5`)으로 가용 폭에 맞춰 행과 열을 만듭니다. |
 
 **CSS 변수 재사용 예시**
 
