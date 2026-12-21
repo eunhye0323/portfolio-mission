@@ -161,7 +161,7 @@
       <div class="container">
         <div class="section__head">
           <h2 class="section__title reveal" id="projects-title">Projects</h2>
-          <p class="section__sub reveal">GitHub API로 불러온 저장소 목록입니다.</p>
+          <p class="section__sub reveal">GitHub API로 불러온 저장소 목록</p>
         </div>
 
         <div class="filters" id="project-filters" role="group" aria-label="언어별 프로젝트 필터"></div>
@@ -177,13 +177,16 @@
       <div class="container contact">
         <div class="contact__intro reveal">
           <h2 class="section__title" id="contact-title">Contact</h2>
-          <p id="contact-note">연구 협업, 프로젝트 문의 등 무엇이든 편하게 남겨 주세요.</p>
+          <p>연구 협업, 프로젝트 문의 등 무엇이든 편하게 남겨 주세요.</p>
+          <p id="contact-note">보내기를 누르면 이름, 이메일, 메시지가 Formspree를 통해 전달됩니다.</p>
         </div>
 
-        <form class="form reveal" id="contact-form" aria-describedby="contact-note" novalidate>
+        <form class="form reveal" id="contact-form" aria-describedby="contact-note"
+              action="https://formspree.io/f/mzegjdld" method="post">
+          <input type="hidden" name="subject" value="[Portfolio] 연구·프로젝트 문의">
           <div class="form__field">
             <label for="name">이름</label>
-            <input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동" required aria-describedby="name-error">
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동" required minlength="2" aria-describedby="name-error">
             <p class="form__error" id="name-error" aria-live="polite"></p>
           </div>
           <div class="form__field">
@@ -193,7 +196,7 @@
           </div>
           <div class="form__field">
             <label for="message">메시지</label>
-            <textarea id="message" name="message" rows="5" placeholder="문의 내용을 10자 이상 입력해 주세요." required aria-describedby="message-error"></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="문의 내용을 10자 이상 입력해 주세요." required minlength="10" aria-describedby="message-error"></textarea>
             <p class="form__error" id="message-error" aria-live="polite"></p>
           </div>
           <button class="btn btn--primary form__submit" type="submit">보내기</button>

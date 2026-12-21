@@ -9,7 +9,7 @@
 | 배포 URL | **https://eunhye0323.github.io/portfolio-mission/** (GitHub Pages, `main` 브랜치 루트) |
 | 저장소 | https://github.com/eunhye0323/portfolio-mission |
 | 사용 기술 | HTML5 (시맨틱 마크업), CSS3 (CSS 변수, Flexbox, Grid, 미디어쿼리, transition), JavaScript ES6+ (DOM API, fetch, async/await, Intersection Observer, localStorage) |
-| 외부 리소스 | Google Fonts (Noto Sans KR, JetBrains Mono)만 사용 — 허용 범위 |
+| 외부 리소스 | Google Fonts (Noto Sans KR, JetBrains Mono), GitHub API, Formspree |
 | 사용하지 않은 것 | React / Vue / jQuery / Bootstrap / Tailwind 등 모든 라이브러리·프레임워크, 빌드 도구 |
 | 개발 환경 | VS Code + Live Server (`.vscode/` 에 권장 확장·포트 설정 포함), 최신 Chrome |
 
@@ -62,7 +62,7 @@ portfolio-mission/
 │   ├── reveal.js         # Intersection Observer 스크롤 애니메이션
 │   ├── typing.js         # Hero 타이핑 효과 (보너스)
 │   ├── projects.js       # GitHub API 연동, 로딩/성공/에러/빈 상태, 언어 필터 (보너스)
-│   └── form.js           # Contact 폼 유효성 검사
+│   └── form.js           # Contact 폼 유효성 검사와 Formspree 전송
 ├── images/               # 프로필 사진, 로고/파비콘
 ├── docs/screenshots/     # README용 스크린샷
 ├── .vscode/              # Live Server 권장 확장 및 설정
@@ -223,7 +223,9 @@ portfolio-mission/
 | 필드를 벗어난 뒤 | `focusout`에서 `touched`를 표시하고 이후 `input`마다 재검사합니다. 각 칸 아래의 오류 안내와 `aria-invalid`가 함께 바뀝니다. |
 | 제출 | `event.preventDefault()`로 새로고침을 막고 전체를 검사합니다. 실패하면 첫 오류 칸으로 이동하고, 성공하면 결과를 표시하고 폼을 초기화합니다. |
 
-현재는 실제 전송이 없는 **데모 폼**입니다. 입력 전 안내와 성공 메시지에 이 점을 표시합니다.
+**로컬에서도 보내기를 누르면 실제 문의가 접수됩니다.** 입력 검사를 통과하면 이름, 이메일, 메시지를 FormData에 담아 폼의 `action`에 지정된 Formspree 주소로 POST합니다. 전송 중에는 입력과 중복 제출을 막습니다.
+
+HTTP 요청이 성공하고 응답에 `ok: true`가 있을 때만 접수를 알리고 폼을 비웁니다. 요청 제한(429), 서버 오류, 연결 끊김, 15초 시간 초과 시에는 입력을 보존합니다. 접수 여부가 불확실하면 중복 전송을 피하기 위해 자동으로 재시도하지 않습니다.
 
 ### 4-7. ES6+ 문법 & 배열 메서드
 | 문법 | 사용 위치 |
@@ -298,7 +300,7 @@ const createState = (initialState, render) => {
 | --- | --- | --- |
 | 1. 프로젝트 언어별 필터 | ✅ | 응답 데이터에서 언어 목록과 개수를 계산해 버튼 생성, `array.filter()`로 목록 갱신 |
 | 2. 타이핑 효과 | ✅ | Hero에서 "3D Gaussian Splatting → Diffusion Models → …"를 한 글자씩 쓰고 지움 (`setTimeout` 루프). 스크린리더에는 전체 문구를 숨김 텍스트로 제공 |
-| 3. 폼 실제 전송 | ⚠️ 코드만 준비 | `js/form.js`의 `FORM_ENDPOINT`에 Formspree 주소를 넣으면 `fetch POST`로 실제 전송됩니다. 현재는 계정이 없어 비워 두었고, 비어 있으면 0.8초 뒤 성공으로 처리(시뮬레이션)합니다 |
+| 3. 폼 실제 전송 | ✅ | `index.html`의 Formspree 주소로 `js/form.js`가 문의를 전송합니다. JavaScript가 꺼져 있어도 브라우저 기본 폼 제출을 지원합니다. |
 | 4. 시스템 다크 모드 감지 | ✅ | 저장된 설정이 없으면 `matchMedia('(prefers-color-scheme: dark)')`를 따르고, OS 설정이 바뀌면 실시간 반영. 사용자가 직접 고르면 그 선택이 우선 |
 
 ---
@@ -311,7 +313,7 @@ const createState = (initialState, render) => {
 
 ## 7. 검증 결과
 
-2026년 12월 20일에 Playwright와 Chromium 161로 로컬 수정본을 검증했습니다. 공개 GitHub API에서 받은 응답을 재사용하고 실패·지연·빈 목록은 모의 응답으로 확인했습니다.
+2026년 12월 20일에 Playwright와 Chromium 161로 로컬 수정본을 검증했고, 12월 21일에 Contact 폼을 추가로 확인했습니다. 공개 GitHub API에서 받은 응답을 재사용하고 실패·지연·빈 목록은 모의 응답으로 확인했습니다.
 
 | 확인 항목 | 검증 결과 |
 | --- | --- |
@@ -322,7 +324,7 @@ const createState = (initialState, render) => {
 | 테마 | 저장값이 없을 때 시스템 변경을 반영하고, 직접 다크 모드를 선택하면 새로고침 후에도 선택이 유지됐습니다. |
 | 프로젝트 | 검증에 사용한 응답에서 포크를 제외한 카드 20개가 나타났고 Python 선택 시 2개, 전체 선택 시 20개로 돌아왔습니다. 실제 개수는 저장소에 따라 달라집니다. |
 | 상태 UI | 로딩·빈 목록·네트워크 실패·HTTP 500·403 한도 초과를 구분했습니다. 403에서 재시도 가능 시각이 표시됐고 다시 시도하면 목록이 복구됐습니다. |
-| 폼 | 빈 제출 시 오류 3개와 첫 필드 포커스를 확인했습니다. `a@b..com`과 10자 미만 메시지는 오류가 표시됐고, 올바른 입력으로 수정하면 성공 안내와 폼 초기화를 확인했습니다. |
+| 폼 | 빈 제출 시 오류 3개와 첫 필드 포커스를 확인했습니다. `a@b..com`과 10자 미만 메시지는 오류가 표시됐고, Formspree 모의 응답으로 접수 성공 시 초기화, 중복 제출 방지, 요청 제한·서버 오류·시간 초과 시 입력 보존을 확인했습니다. |
 
 **직접 확인하는 방법** — 프로젝트 루트에서 Live Server를 실행한 뒤 개발자 도구로 화면 너비를 바꿔 봅니다. 콘솔에서 `document.documentElement.scrollWidth === window.innerWidth`가 참인지 확인합니다. 주소 뒤에 `?demo=loading`, `?demo=empty`, `?demo=error`를 각각 붙이면 요청 없이 세 상태를 재현할 수 있습니다. 오류 화면에서 다시 시도를 누르면 실제 API를 호출합니다.
 
@@ -332,7 +334,7 @@ const createState = (initialState, render) => {
 
 * 테마 스크립트도 `defer`로 연결했기 때문에, 저장된 테마가 다크인 경우 아주 느린 환경에서는 첫 페인트 순간 라이트 화면이 잠깐 보일 수 있습니다. (`<head>`의 동기 스크립트로 해결 가능하지만 "defer 연결" 요구를 우선했습니다.)
 * GitHub API 응답을 캐싱하지 않으므로 짧은 시간에 60번 넘게 새로고침하면 레이트 리밋 에러 화면이 나옵니다. `sessionStorage` 캐시를 두면 줄일 수 있습니다.
-* 폼 실제 전송(보너스 3)은 Formspree 엔드포인트를 넣어야 동작합니다.
+* Formspree 접수 성공은 수신함 도착까지 보장하지 않습니다. 메일 수신 여부는 연결된 수신함에서 확인할 수 있습니다.
 
 ---
 
