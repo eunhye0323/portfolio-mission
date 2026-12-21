@@ -1,15 +1,21 @@
-# Eunhye Choi — 반응형 포트폴리오 (순수 HTML / CSS / JavaScript)
+# 최은혜 | AI R&D 전략·정부과제 기획
 
-> 미션: **나를 소개하는 웹페이지 처음부터 만들기** (AI/SW 기초 · 웹 기초와 프론트엔드)
-> 외부 라이브러리 없이 순수 HTML/CSS/JS로 만든 반응형 포트폴리오입니다.
-> GitHub API로 저장소 목록을 불러오고, **"사용자 이벤트 → 상태 변경 → 화면 업데이트"** 흐름이 드러나도록 구현했습니다.
+의료 AI 연구에서 출발해 기술 수요를 조사하고, 합성데이터 평가 방안을 제안하고, 여러 기관의 연구성과를 공개한 과정을 소개합니다. **AI/SW 기초 미션 ‘나를 소개하는 웹페이지 처음부터 만들기’**의 구현 과정과 검증 방법을 함께 기록했습니다.
+
+![AI R&D 전략·정부과제 기획 포트폴리오 첫 화면](docs/screenshots/desktop-hero.jpg)
+
+| IITP 합성데이터 과제 | 진행한 일 | 관련 자료 |
+| --- | --- | --- |
+| 수요 조사 60명 | 두 차례의 설문 응답을 분석하고 품질·활용성 평가 기준을 제안했습니다. | [의료 영상 합성데이터 수요 조사 보고서](https://eunhye0323.github.io/pdf/의료%20영상%20분야%20합성%20데이터%20기술%20인식%20및%20활용%20수요%20조사%20보고서.pdf) |
+| 연구성과 23건 | 공개 소프트웨어 14건, 데이터셋 7건, 실증 사례 2건을 공통 형식으로 정리했습니다. | [SSTDV 플랫폼](https://sstdv-project.github.io/en/) |
+| 선행특허 조사 5개 권역 | 한국·일본·중국·미국·유럽에서 세 가지 기술 아이디어와 관련된 특허를 조사했습니다. | [연구 이력서](https://eunhye0323.github.io/) |
 
 | 항목 | 내용 |
 | --- | --- |
 | 배포 URL | **https://eunhye0323.github.io/portfolio-mission/** (GitHub Pages, `main` 브랜치 루트) |
 | 저장소 | https://github.com/eunhye0323/portfolio-mission |
 | 사용 기술 | HTML5 (시맨틱 마크업), CSS3 (CSS 변수, Flexbox, Grid, 미디어쿼리, transition), JavaScript ES6+ (DOM API, fetch, async/await, Intersection Observer, localStorage) |
-| 외부 리소스 | Google Fonts (Noto Sans KR, JetBrains Mono)만 사용 — 허용 범위 |
+| 외부 리소스 | Google Fonts(Manrope, Noto Sans KR), GitHub REST API, Formspree |
 | 사용하지 않은 것 | React / Vue / jQuery / Bootstrap / Tailwind 등 모든 라이브러리·프레임워크, 빌드 도구 |
 | 개발 환경 | VS Code + Live Server (`.vscode/` 에 권장 확장·포트 설정 포함), 최신 Chrome |
 
@@ -29,7 +35,7 @@
 | --- | --- | --- | --- |
 | ![모바일 첫 화면](docs/screenshots/mobile-hero.jpg) | ![모바일 햄버거 메뉴를 연 화면](docs/screenshots/mobile-menu.jpg) | ![모바일 다크 모드](docs/screenshots/mobile-dark.jpg) | ![태블릿 전체 화면](docs/screenshots/tablet-light.jpg) |
 
-모바일 전체 페이지: [docs/screenshots/mobile-light.jpg](docs/screenshots/mobile-light.jpg)
+[모바일 전체 페이지 보기](docs/screenshots/mobile-light.jpg)
 
 ### Projects 섹션 상태별 UI
 
@@ -43,8 +49,7 @@
 
 ![이메일 형식 오류와 메시지 길이 오류가 입력칸 아래에 표시된 Contact 폼](docs/screenshots/form-errors.jpg)
 
-> 상태별 UI는 레이트 리밋 걱정 없이 URL 파라미터로 직접 확인할 수 있습니다:
-> `?demo=loading` · `?demo=error` · `?demo=empty` (예: `https://eunhye0323.github.io/portfolio-mission/?demo=error`)
+주소 끝에 `?demo=loading#projects`, `?demo=error#projects` 또는 `?demo=empty#projects`를 붙이면 최초 API 호출 없이 해당 화면을 확인할 수 있습니다.
 
 ---
 
@@ -60,10 +65,11 @@ portfolio-mission/
 │   ├── theme.js          # 다크 모드 + localStorage + 시스템 테마 감지
 │   ├── nav.js            # 햄버거 메뉴, 부드러운 스크롤, 헤더 배경/스크롤 탑 버튼, 현재 섹션 표시
 │   ├── reveal.js         # Intersection Observer 스크롤 애니메이션
+│   ├── landscape.js      # 화면 크기와 테마에 맞춰 캔버스에 3D 표면의 단면 곡선 표시
 │   ├── typing.js         # Hero 타이핑 효과 (보너스)
-│   ├── projects.js       # GitHub API 연동, 로딩/성공/에러/빈 상태, 언어 필터 (보너스)
-│   └── form.js           # Contact 폼 유효성 검사
-├── images/               # 프로필 사진, 로고/파비콘
+│   ├── projects.js       # GitHub API 연동, 로딩/성공/에러/빈 상태, 언어 필터와 더 보기
+│   └── form.js           # Contact 폼 유효성 검사와 Formspree 전송
+├── images/               # 프로필 사진, 로고/파비콘, cases/ 프로젝트 자료
 ├── docs/screenshots/     # README용 스크린샷
 ├── .vscode/              # Live Server 권장 확장 및 설정
 └── .nojekyll             # GitHub Pages에서 Jekyll 처리 비활성화
@@ -74,6 +80,8 @@ portfolio-mission/
 1. VS Code에서 폴더를 열고 권장 확장 **Live Server**를 설치합니다.
 2. `index.html`에서 우클릭 → **Open with Live Server** (기본 `http://127.0.0.1:5500`).
 3. 또는 터미널에서 `python3 -m http.server 5500` 후 브라우저로 접속합니다.
+
+**로컬에서도 문의를 제출하면 실제로 전송됩니다.** 전송 없이 확인하려면 브라우저 테스트에서 Formspree 요청을 가로채 모의 응답을 사용합니다.
 
 ---
 
@@ -98,6 +106,7 @@ portfolio-mission/
 | 8 | `6a6d87f` | 검증 중 발견한 시각적 문제 수정 (모노 폰트 한글 폴백, 포크 아이콘, 중복 설명 숨김) |
 | 9 | `59850b3` | README 보고서 및 스크린샷 |
 | 10 | — | 모바일 퍼스트 설계 근거 정리, 작은 화면과 카드 효과 개선, Social 연결, 이메일 검증 보완 |
+| 11 | — | AI R&D 기획 중심으로 정부과제·프로젝트·실적 재구성, 저장소 더 보기와 Formspree 연결 |
 
 ---
 
@@ -109,17 +118,17 @@ portfolio-mission/
 | [index.html](index.html) | 콘텐츠의 읽기 순서와 의미를 정하고, 프로젝트 목록과 오류 문구가 들어갈 자리를 마련합니다. |
 | [css/style.css](css/style.css) | 레이아웃, 테마, 화면 너비와 상태에 따른 표시 방식을 정의합니다. |
 | [js/](js/) | 사용자 입력과 API 응답을 받아 상태를 바꾸고 DOM을 갱신합니다. 파일별 역할은 2절에 정리했습니다. |
-| [images/](images/) | 프로필 사진과 로고를 보관합니다. |
+| [images/](images/) | 프로필 사진과 로고, 직접 참여한 프로젝트의 화면과 발표 자료를 보관합니다. |
 | 외부 스타일시트·JS 연결 | `<link rel="stylesheet" href="css/style.css">`, `<script src="js/*.js" defer>` |
 | VS Code + Live Server | `.vscode/extensions.json`(Live Server 권장), `.vscode/settings.json`(포트 5500) |
 
 ### 4-2. HTML 구조 (시맨틱 마크업)
 | 요구 사항 | 구현 |
 | --- | --- |
-| 시맨틱 태그 | `<header>` › `<nav>` / `<main>` › `<section>` ×5 / `<article>` (경력 항목, 스킬 카드, 프로젝트 카드) / `<footer>` 외에 `<figure>`, `<dl>`, `<ol>`, `<time>` 사용 |
-| 6개 섹션 | `#hero`(인사말 + CTA 2개), `#about`(소개 + 프로필 이미지 + 경력), `#skills`, `#projects`(API 카드), `#contact`(폼), `#footer`(저작권 + GitHub/LinkedIn) |
-| 앵커 내비게이션 | 로고 → `#hero`, About · Skills · Projects · Contact → 각 본문 섹션, Social → `#footer` |
-| 의미 있는 `alt` | 프로필: "정장 차림으로 정면을 바라보며 미소 짓는 최은혜의 프로필 사진". 로고 옆에 이름 텍스트가 이미 있으므로 로고 이미지는 장식용 `alt=""` 처리 |
+| 시맨틱 태그 | `<header>` › `<nav>` / `<main>` › `<section>` ×8 / `<article>` (경력 항목, 스킬 카드, 프로젝트 카드) / `<footer>` 외에 `<figure>`, `<dl>`, `<ol>`, `<time>` 사용 |
+| 본문 8개 섹션 | `#hero` 소개와 성과, `#about` 학력·경력, `#skills` 핵심 역량, `#experience` 정부과제, `#cases` 주요 프로젝트, `#achievements` 논문·수상·장학·교육, `#projects` GitHub 저장소, `#contact` 문의 폼 |
+| 앵커 내비게이션 | 로고는 첫 화면으로, 메뉴는 각 본문 섹션과 `#footer`로 이동합니다. |
+| 의미 있는 `alt` | 프로필과 사례 이미지는 내용을 설명하고, 이름이 함께 보이는 로고는 `alt=""`로 처리합니다. 장식용 캔버스는 `aria-hidden="true"`로 지정했습니다. |
 | `<label for>` ↔ `id` | `name` / `email` / `message` 3쌍 모두 일치, 에러 문구는 `aria-describedby`로 연결 |
 
 **시맨틱 태그를 선택한 이유**
@@ -129,9 +138,9 @@ portfolio-mission/
 * `header`에 사이트 이름과 공통 조작 버튼을 모으고, `nav`에 페이지 안에서 이동할 링크를 묶었습니다.
 * `main`에는 이 페이지의 고유한 본문을 한 번만 담았습니다. 주제가 바뀌는 곳마다 `section`을 나누고 `aria-labelledby`로 제목을 연결했습니다.
 * `article`은 프로젝트 한 건, 경력 한 건, 스킬 묶음처럼 따로 읽어도 의미가 통하는 내용에 사용했습니다.
-* `footer`에는 페이지 전체에 적용되는 저작권과 외부 프로필 링크를 모았습니다. Social을 누르면 이 영역으로 이동합니다.
+* `footer`에는 페이지 전체에 적용되는 저작권과 외부 프로필 링크를 모았습니다. 소셜 메뉴를 누르면 이 영역으로 이동합니다.
 
-제목은 이름(`h1`), 섹션(`h2`), 세부 주제와 항목(`h3`·`h4`) 순으로 구성했습니다.
+제목은 지원 분야(`h1`), 섹션과 주요 성과(`h2`), 개별 프로젝트와 역량(`h3`) 순으로 구성했습니다. 연구 실적은 `details`와 `summary`로 펼쳐 볼 수 있습니다.
 
 ### 4-3. CSS 스타일링
 | 요구 사항 | 구현 (`css/style.css`) |
@@ -140,15 +149,15 @@ portfolio-mission/
 | `:root` 변수 | 색상(`--color-*`), 폰트(`--font-*`, `--fs-*`), 간격(`--space-1`~`--space-8`), 반경·헤더 높이 |
 | 다크 모드 변수 | `[data-theme="dark"] { --color-bg: … }` 로 같은 변수 이름을 덮어씀 → 컴포넌트 CSS는 수정 없음 |
 | 내비게이션 Flexbox | `.nav { display:flex; justify-content:space-between }` — 로고 왼쪽, 메뉴·버튼 오른쪽 |
-| Projects Grid | `.projects-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) }` |
+| Projects Grid | `.projects-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)) }` |
 | 모바일 퍼스트 | 기본 스타일이 모바일, `@media (min-width: 768px)` 태블릿, `@media (min-width: 1024px)` 데스크톱 |
 | 모바일 햄버거 | 768px 미만: `.nav__menu` 숨김(드롭다운) + 햄버거 버튼 표시 / 768px 이상: 메뉴 가로 배치, 햄버거 `display:none` |
-| hover + transition | `.btn`, `.icon-btn`, `.skill-card`, `.project-card`, `.filter-btn`, 링크 |
+| hover + transition | `.btn`, `.icon-btn`, `.project-card`, `.filter-btn`, 링크 |
 | box-shadow | `--shadow-card` / `--shadow-card-hover` 를 카드·폼·버튼에 적용 |
 
 #### 모바일 퍼스트를 선택한 이유와 초기 렌더링 성능
 
-**모바일에서는 첫 화면에 필요한 CSS 규칙을 단순하게 유지해 초기 CSS 적용과 레이아웃 계산 부담을 줄이고자 했습니다.** 예를 들어 Skills는 기본 한 열로 표시합니다. 좁은 화면에서는 데스크톱용 4열을 지정했다가 다시 1열로 덮어쓸 필요가 없습니다. 넓은 화면에 필요한 규칙만 `min-width` 미디어 쿼리로 단계적으로 추가합니다.
+**모바일에서는 첫 화면에 필요한 CSS 규칙을 단순하게 유지해 초기 CSS 적용과 레이아웃 계산 부담을 줄이고자 했습니다.** 예를 들어 Skills는 기본 한 열로 표시합니다. 좁은 화면에서는 데스크톱용 3열을 지정했다가 다시 1열로 덮어쓸 필요가 없습니다. 넓은 화면에 필요한 규칙만 `min-width` 미디어 쿼리로 단계적으로 추가합니다.
 
 모든 화면에서 같은 `style.css`를 다운로드하고 파싱합니다. 미디어 쿼리는 현재 화면에 **적용되는 규칙**을 결정합니다. 실제 전송량이나 렌더링 시간을 측정해 개선 폭을 산출하지는 않았습니다.
 
@@ -156,26 +165,26 @@ portfolio-mission/
 | --- | --- |
 | 768px 미만 | 본문 폭과 터치 공간을 확보하기 위해 메뉴를 햄버거로 접고 About·Skills·Contact를 한 열로 쌓습니다. |
 | 768~1023px | 가로 메뉴와 사진 옆 소개문을 놓을 폭이 확보됩니다. Skills를 두 열로 나눕니다. |
-| 1024px 이상 | Skills를 네 열로, 경력을 세 열로 펼치고 Contact의 안내와 폼을 나란히 배치합니다. |
+| 1024px 이상 | Skills를 세 열로 펼치고 Contact의 안내와 폼을 나란히 배치합니다. |
 
-화면이 좁아지면 해당 `min-width` 조건이 해제되어 기본 배치로 돌아갑니다. 긴 학과명과 공백 없는 저장소 설명은 `.facts dd`와 `.project-card__desc`에 `overflow-wrap: anywhere`를 적용해 카드 안에서 줄바꿈합니다.
+화면이 좁아지면 해당 `min-width` 조건이 해제되어 기본 배치로 돌아갑니다. 긴 학과명과 공백 없는 저장소 설명은 `body`에 `overflow-wrap: anywhere`를 적용해 카드 안에서 줄바꿈합니다.
 
 #### Flexbox와 Grid 선택 기준
 
 | 배치 방식 | 적용 위치와 선택 이유 |
 | --- | --- |
 | Flexbox (1차원) | Header의 로고·메뉴·버튼은 한 줄에서 남은 공간을 나눕니다. Hero 버튼, Skills 기술 태그, Projects 필터와 카드 메타 정보는 내용 길이에 맞춰 옆으로 배치하고 필요할 때 줄을 바꿉니다. |
-| Grid (2차원) | About의 사진·본문, Skills의 카드, Contact의 안내·폼은 열 기준을 맞춥니다. Projects는 `repeat(auto-fit, minmax(260px, 1fr))`로 가용 폭에 맞춰 행과 열을 만듭니다. |
+| Grid (2차원) | About의 사진·본문, Skills의 카드, Contact의 안내·폼은 열 기준을 맞춥니다. Projects는 `repeat(auto-fit, minmax(min(100%, 285px), 1fr))`로 가용 폭에 맞춰 행과 열을 만듭니다. |
 
 **CSS 변수 재사용 예시**
 
 * `.btn--primary`와 `.filter-btn.active`는 배경에 `var(--color-primary)`를 사용합니다. 다크 테마에서 이 변수만 바꾸면 두 버튼의 강조색이 함께 바뀝니다.
-* `.skill-card`와 `.project-card`는 안쪽 여백에 `var(--space-5)`, 기본 그림자에 `var(--shadow-card)`를 사용합니다. 두 카드의 간격과 깊이를 한곳에서 조정할 수 있습니다.
+* `.form`과 `.project-card`는 안쪽 여백에 `var(--space-5)`, 기본 그림자에 `var(--shadow-card)`를 사용합니다. 두 카드의 간격과 깊이를 한곳에서 조정할 수 있습니다.
 
 ### 4-4. JavaScript 기초
 | 요구 사항 | 구현 |
 | --- | --- |
-| `defer` | 7개 스크립트 모두 `<script … defer>` (파싱을 막지 않고, 작성 순서대로 실행 → `state.js`의 헬퍼를 다른 파일이 사용) |
+| `defer` | 8개 스크립트 모두 `<script … defer>` (파싱을 막지 않고, 작성 순서대로 실행 → `state.js`의 헬퍼를 다른 파일이 사용) |
 | `const`/`let`만 사용 | `var` 0회 |
 | `onclick` 금지 | HTML 속성 이벤트 0회, 모두 `addEventListener` |
 | 인라인 스타일 금지 | `style="…"` 0회. 언어 색상 점도 `data-lang` 속성 + CSS 속성 선택자로 처리 |
@@ -203,7 +212,7 @@ portfolio-mission/
 
 * scroll 이벤트는 `requestAnimationFrame`으로 프레임당 1번만 계산하고, 값이 실제로 바뀔 때만 `setState`해 불필요한 렌더링을 막았습니다.
 * **테마 적용 순서**는 저장한 선택을 우선하고, 저장값이 없으면 운영체제 설정을 따르는 방식입니다. 직접 토글하기 전에는 `prefers-color-scheme`의 변경도 실시간으로 반영합니다.
-* 화면 중앙에 걸친 섹션의 메뉴를 강조합니다. Social 링크로 문서 끝에 도착하면 푸터가 화면 중앙에 닿지 않아도 Social을 강조합니다.
+* 화면 중앙에 걸친 섹션의 메뉴를 강조합니다. 소셜 링크로 문서 끝에 도착하면 푸터가 화면 중앙에 닿지 않아도 소셜 메뉴를 강조합니다.
 * 등장 애니메이션은 `translate`로, 카드 hover는 `transform`으로 분리해 등장 후에도 카드 이동과 그림자 전환을 유지합니다.
 * 접근성: `prefers-reduced-motion` 사용자는 부드러운 스크롤·fade·타이핑 애니메이션을 끕니다. JS가 꺼져 있으면 `.reveal` 요소가 숨겨지지 않도록 `html.js-reveal` 클래스가 있을 때만 숨김 스타일을 적용합니다.
 
@@ -223,7 +232,7 @@ portfolio-mission/
 | 필드를 벗어난 뒤 | `focusout`에서 `touched`를 표시하고 이후 `input`마다 재검사합니다. 각 칸 아래의 오류 안내와 `aria-invalid`가 함께 바뀝니다. |
 | 제출 | `event.preventDefault()`로 새로고침을 막고 전체를 검사합니다. 실패하면 첫 오류 칸으로 이동하고, 성공하면 결과를 표시하고 폼을 초기화합니다. |
 
-현재는 실제 전송이 없는 **데모 폼**입니다. 입력 전 안내와 성공 메시지에 이 점을 표시합니다.
+검사를 통과하면 `FormData`를 폼의 `action` 주소로 POST합니다. 요청 중에는 입력과 중복 제출을 막습니다. Formspree가 HTTP 성공과 `ok: true`를 함께 반환할 때만 접수를 알리고 폼을 비웁니다. 429 응답, 기타 오류, 15초 시간 초과 등으로 접수를 확인하지 못한 경우에는 입력을 유지합니다. 중복 접수를 피하기 위해 자동 재전송은 하지 않습니다.
 
 ### 4-7. ES6+ 문법 & 배열 메서드
 | 문법 | 사용 위치 |
@@ -245,7 +254,7 @@ portfolio-mission/
 
 1. **대상 선정** — `repos.filter(({ fork }) => !fork)`로 포크를 제외합니다.
 2. **데이터 가공** — `.map(toProject)`로 이름, 언어, 날짜 등 카드에 필요한 값을 정리합니다. 언어가 없으면 기타로 분류합니다.
-3. **화면 표시** — `filterProjects`로 선택한 언어만 남긴 뒤 `visible.map(cardTemplate).join('')`으로 HTML을 만들고 그리드를 갱신합니다. 필터를 바꿀 때는 저장해 둔 목록을 사용하므로 API를 다시 호출하지 않습니다.
+3. **화면 표시** — `filterProjects`로 선택한 언어만 남깁니다. 기본 6건 또는 펼친 전체 목록에 대해 `cards.map(cardTemplate).join('')`으로 HTML을 만들고 그리드를 갱신합니다. 필터를 바꿀 때는 저장해 둔 목록을 사용하므로 API를 다시 호출하지 않습니다.
 
 * 카드: 저장소 이름(링크), 설명, 언어(색상 점), ★ 스타, 포크 수, 최근 업데이트 날짜, homepage가 있으면 Demo 링크.
 * 저장소 이름과 설명은 `escapeHTML()`로 특수문자를 변환해 HTML 태그로 해석되지 않도록 합니다.
@@ -286,7 +295,7 @@ const createState = (initialState, render) => {
 | --- | --- | --- | --- |
 | `theme.js` | 토글 클릭, 시스템 설정 변경 | `theme`, `userChosen` | 테마 색상과 버튼 아이콘·접근성 이름 갱신 |
 | `projects.js` | 첫 요청, 재시도, 응답 수신 | `status`, `projects`, `error` | 로딩·목록·빈 상태·오류 안내 전환 |
-| `projects.js` | 언어 버튼 클릭 | `filter` | 선택 버튼과 카드 목록 갱신 |
+| `projects.js` | 언어 필터 선택, 더 보기·접기 클릭 | `filter`, `expanded` | 선택 버튼과 카드 목록 갱신, 필터 변경 시 다시 6건까지 표시 |
 | `form.js` | 입력, 포커스 이동, 제출 | `values`, `errors`, `touched`, `status` | 필드별 오류·버튼·결과 메시지 갱신 |
 | `nav.js` | 메뉴 클릭, 스크롤, 섹션 진입 | `menuOpen`, `scrolled`, `showTop`, `currentId`, `atFooter` | 메뉴, 헤더 배경, 상단 이동 버튼, 현재 링크 갱신 |
 
@@ -297,8 +306,8 @@ const createState = (initialState, render) => {
 | 보너스 | 상태 | 구현 |
 | --- | --- | --- |
 | 1. 프로젝트 언어별 필터 | ✅ | 응답 데이터에서 언어 목록과 개수를 계산해 버튼 생성, `array.filter()`로 목록 갱신 |
-| 2. 타이핑 효과 | ✅ | Hero에서 "3D Gaussian Splatting → Diffusion Models → …"를 한 글자씩 쓰고 지움 (`setTimeout` 루프). 스크린리더에는 전체 문구를 숨김 텍스트로 제공 |
-| 3. 폼 실제 전송 | ⚠️ 코드만 준비 | `js/form.js`의 `FORM_ENDPOINT`에 Formspree 주소를 넣으면 `fetch POST`로 실제 전송됩니다. 현재는 계정이 없어 비워 두었고, 비어 있으면 0.8초 뒤 성공으로 처리(시뮬레이션)합니다 |
+| 2. 타이핑 효과 | ✅ | Hero에서 "정부과제 기획 → 기술 수요 조사 → 연구성과 관리"를 한 글자씩 쓰고 지움 (`setTimeout` 루프). 스크린리더에는 전체 문구를 숨김 텍스트로 제공 |
+| 3. 폼 실제 전송 | ✅ | `index.html`의 `form.action`에 공개 Formspree 주소를 설정하고 `js/form.js`에서 전송과 응답을 처리합니다. |
 | 4. 시스템 다크 모드 감지 | ✅ | 저장된 설정이 없으면 `matchMedia('(prefers-color-scheme: dark)')`를 따르고, OS 설정이 바뀌면 실시간 반영. 사용자가 직접 고르면 그 선택이 우선 |
 
 ---
@@ -311,28 +320,24 @@ const createState = (initialState, render) => {
 
 ## 7. 검증 결과
 
-2026년 12월 20일에 Playwright와 Chromium 161로 로컬 수정본을 검증했습니다. 공개 GitHub API에서 받은 응답을 재사용하고 실패·지연·빈 목록은 모의 응답으로 확인했습니다.
+2026년 12월 21일 Chromium 161과 Playwright로 로컬 페이지를 확인했습니다. 저장소 목록은 이전에 받은 GitHub 공개 API 응답을 재사용했습니다. 오류와 폼 제출은 모의 응답으로 확인했고, 검증 과정에서 실제 메일을 보내지 않았습니다.
 
-| 확인 항목 | 검증 결과 |
+| 확인 항목 | 결과 |
 | --- | --- |
-| 반응형 | 320, 360, 375, 390, 430, 767, 768, 820, 1023, 1024, 1280, 1440px에서 문서 너비와 화면 너비가 일치했습니다. 767px까지 햄버거가 보이고 768px부터 가로 메뉴로 바뀌었습니다. |
-| 메뉴와 이동 | 햄버거를 누르면 메뉴가 열리고 다시 누르거나 링크를 선택하면 닫혔습니다. 로고와 메뉴로 6개 영역에 도착했고 667×320px 가로 화면에서도 Social로 이동했습니다. |
-| 스크롤 | 59→60px에서 헤더 배경이 바뀌고 299→300px에서 상단 이동 버튼이 나타났습니다. 버튼을 누르면 0px로 돌아갔습니다. |
-| 카드 효과 | 등장 후 마우스를 올리면 스킬 카드는 4px, 프로젝트 카드는 6px 올라가고 그림자가 바뀌었습니다. 동작 줄이기 설정에서는 등장 애니메이션이 꺼졌습니다. |
-| 테마 | 저장값이 없을 때 시스템 변경을 반영하고, 직접 다크 모드를 선택하면 새로고침 후에도 선택이 유지됐습니다. |
-| 프로젝트 | 검증에 사용한 응답에서 포크를 제외한 카드 20개가 나타났고 Python 선택 시 2개, 전체 선택 시 20개로 돌아왔습니다. 실제 개수는 저장소에 따라 달라집니다. |
-| 상태 UI | 로딩·빈 목록·네트워크 실패·HTTP 500·403 한도 초과를 구분했습니다. 403에서 재시도 가능 시각이 표시됐고 다시 시도하면 목록이 복구됐습니다. |
-| 폼 | 빈 제출 시 오류 3개와 첫 필드 포커스를 확인했습니다. `a@b..com`과 10자 미만 메시지는 오류가 표시됐고, 올바른 입력으로 수정하면 성공 안내와 폼 초기화를 확인했습니다. |
+| 반응형 | 320, 360, 375, 390, 430, 767, 768, 820, 1023, 1024, 1280, 1440px에서 가로 넘침이 없었습니다. 768px부터 가로 메뉴가 나타났습니다. |
+| 이동과 실적 | 모바일 메뉴 8개가 해당 영역으로 이동한 뒤 닫혔습니다. 수상 목록도 펼쳐 확인했습니다. |
+| 스크롤 | 60px에서 헤더 배경이 바뀌고 300px에서 상단 이동 버튼이 나타났습니다. 클릭 후 스크롤 위치가 0이 됐습니다. |
+| 테마 | 시스템 설정을 따라가고 직접 선택한 테마는 새로고침 후에도 유지됐습니다. |
+| 저장소 | 6개에서 전체 20개로 펼치고 다시 접었습니다. Python 선택 시 2개로 좁혀지고 더 보기 버튼이 사라졌습니다. 실제 개수는 응답에 따라 달라집니다. |
+| 상태 UI | 로딩·빈 목록·네트워크 오류·HTTP 500·403 한도 초과를 구분하고 재시도로 목록을 복구했습니다. |
+| 문의 폼 | 빈 제출과 잘못된 이메일·짧은 메시지는 전송하지 않았습니다. 429·500에서 입력을 보존하고 접수 성공 시 초기화했습니다. |
+| 외부 자료 | 연구 이력서, 프로젝트 3개, SSTDV 및 PDF 2개의 공개 주소에서 HTTP 200 응답을 확인했습니다. |
 
-**직접 확인하는 방법** — 프로젝트 루트에서 Live Server를 실행한 뒤 개발자 도구로 화면 너비를 바꿔 봅니다. 콘솔에서 `document.documentElement.scrollWidth === window.innerWidth`가 참인지 확인합니다. 주소 뒤에 `?demo=loading`, `?demo=empty`, `?demo=error`를 각각 붙이면 요청 없이 세 상태를 재현할 수 있습니다. 오류 화면에서 다시 시도를 누르면 실제 API를 호출합니다.
+## 8. 운영 시 참고 사항
 
----
-
-## 8. 알려진 한계 / 개선 아이디어
-
-* 테마 스크립트도 `defer`로 연결했기 때문에, 저장된 테마가 다크인 경우 아주 느린 환경에서는 첫 페인트 순간 라이트 화면이 잠깐 보일 수 있습니다. (`<head>`의 동기 스크립트로 해결 가능하지만 "defer 연결" 요구를 우선했습니다.)
-* GitHub API 응답을 캐싱하지 않으므로 짧은 시간에 60번 넘게 새로고침하면 레이트 리밋 에러 화면이 나옵니다. `sessionStorage` 캐시를 두면 줄일 수 있습니다.
-* 폼 실제 전송(보너스 3)은 Formspree 엔드포인트를 넣어야 동작합니다.
+* 저장된 테마를 `defer` 스크립트로 적용하므로 느린 환경에서는 첫 화면에 기본 테마가 잠시 보일 수 있습니다.
+* GitHub API는 페이지를 열 때마다 한 번 호출합니다. 요청 한도를 초과해도 주요 프로젝트와 연구과제는 HTML에서 계속 볼 수 있습니다.
+* Formspree의 접수 응답과 실제 수신함 도착은 별도입니다. 수신 여부는 연결된 메일함에서 확인할 수 있습니다.
 
 ---
 

@@ -5,10 +5,10 @@
  * "동작 줄이기" 설정 사용자에게는 애니메이션 없이 첫 단어만 보여 준다.
  */
 (() => {
-  const WORDS = ['3D Gaussian Splatting', 'Diffusion Models', 'Neural Rendering', '3D Reconstruction'];
+  const WORDS = ['정부과제 기획', '기술 수요 조사', '연구성과 관리'];
   const TYPE_DELAY = 85;     // ms, 한 글자 쓰기
   const DELETE_DELAY = 40;   // ms, 한 글자 지우기
-  const HOLD_DELAY = 1600;   // ms, 단어를 다 쓴 뒤 멈춤
+  const HOLD_DELAY = 2800;   // ms, 단어를 다 쓴 뒤 멈춤
   const NEXT_DELAY = 400;    // ms, 다음 단어 시작 전
 
   const target = document.querySelector('#typing-text');

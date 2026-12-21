@@ -13,6 +13,8 @@
 (() => {
   const GITHUB_USER = 'eunhye0323';
   const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
+  const PREVIEW_LIMIT = 6;
+  const expandBtn = document.querySelector('#show-projects');
   const ALL = 'All';
   const NO_LANGUAGE = 'Other';
 
@@ -107,7 +109,7 @@
   };
 
   // ---------- render: 상태 → DOM ----------
-  const render = ({ status, projects, filter, error }) => {
+  const render = ({ status, projects, filter, error, expanded }) => {
     const visible = filterProjects(projects, filter);
     // 데이터는 있지만 필터 결과가 0개인 경우도 "빈 상태"로 보여 준다
     const viewStatus = status === 'success' && visible.length === 0 ? 'empty' : status;
@@ -122,12 +124,18 @@
             .join('')
         : '';
 
-    gridEl.innerHTML = viewStatus === 'success' ? visible.map(cardTemplate).join('') : '';
+    const cards = expanded ? visible : visible.slice(0, PREVIEW_LIMIT);
+    gridEl.innerHTML = viewStatus === 'success' ? cards.map(cardTemplate).join('') : '';
+    expandBtn.hidden = viewStatus !== 'success' || visible.length <= PREVIEW_LIMIT;
+    expandBtn.setAttribute('aria-expanded', String(expanded));
+    if (!expandBtn.hidden) {
+      expandBtn.textContent = expanded ? '저장소 접기' : `저장소 더 보기 (+${visible.length - PREVIEW_LIMIT})`;
+    }
     observeReveal(gridEl); // 새로 그린 카드에도 스크롤 애니메이션 적용
   };
 
   const projectsState = createState(
-    { status: 'idle', projects: [], filter: ALL, error: null },
+    { status: 'idle', projects: [], filter: ALL, expanded: false, error: null },
     render,
   );
 
@@ -170,7 +178,7 @@
   };
 
   const loadProjects = async () => {
-    projectsState.setState({ status: 'loading', error: null });
+    projectsState.setState({ status: 'loading', expanded: false, error: null });
     try {
       const repos = await fetchWithDemo();
       const projects = repos
@@ -191,7 +199,19 @@
   filtersEl.addEventListener('click', ({ target }) => {
     const button = target.closest('[data-filter]');
     if (!button) return;
-    projectsState.setState({ filter: button.dataset.filter });
+    projectsState.setState({ filter: button.dataset.filter, expanded: false });
+    filtersEl.querySelector('.active').focus({ preventScroll: true });
+  });
+
+  expandBtn.addEventListener('click', () => {
+    const expanded = !projectsState.getState().expanded;
+    projectsState.setState({ expanded });
+    if (expanded) {
+      gridEl.children[PREVIEW_LIMIT].querySelector('a').focus({ preventScroll: true });
+    } else {
+      filtersEl.querySelector('.active').focus({ preventScroll: true });
+      document.querySelector('#projects').scrollIntoView();
+    }
   });
 
   statusEl.addEventListener('click', ({ target }) => {
