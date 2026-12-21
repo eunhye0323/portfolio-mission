@@ -590,7 +590,9 @@ textarea {
 }
 
 .skill-card h3 {
-  font-size: var(--fs-h3);
+  font-size: clamp(1rem, 1.5vw, 1.0625rem);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   margin-bottom: var(--space-3);
 }
 
@@ -1023,11 +1025,26 @@ textarea {
   }
 
   .skills {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 
-  .facts {
-    grid-template-columns: repeat(3, 1fr);
+  .skill-card {
+    padding: clamp(var(--space-4), 1.9vw, var(--space-5));
+  }
+
+  /* 긴 제목이 두 줄이 되어도 세 카드의 기술 태그는 같은 높이에서 시작한다. */
+  @supports (grid-template-rows: subgrid) {
+    .skill-card {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      align-items: start;
+      row-gap: var(--space-3);
+    }
+
+    .skill-card h3 {
+      margin-bottom: 0;
+    }
   }
 
   .footer__inner {
@@ -1051,10 +1068,6 @@ textarea {
 
   .about__photo {
     max-width: none;
-  }
-
-  .skills {
-    grid-template-columns: repeat(4, 1fr);
   }
 
   .timeline {
